@@ -10,7 +10,7 @@ checked: 2026-10-23
 
 <div class="strucne">
 
-**Stručně:** každých 15 minut načteme kurzy Tipsportu a Chance na zápasy všech sportů, které nabízejí jako souboj dvou soupeřů, a zapíšeme, co se od minulé kontroly změnilo. Změny mezi kontrolami nevidíme a nic si nevymýšlíme.
+**Stručně:** každých 15 minut načteme kurzy Tipsportu a Chance na zápasy všech sportů, které nabízejí jako souboj dvou soupeřů, a zapíšeme, co se od minulé kontroly změnilo. U vybraných soutěží (fotbalové evropské poháry a Bundesliga, Tipsport extraliga a finská liga, basketbalová Euroliga) přidáváme kurzy Allwynu na výsledek zápasu, ale jen k zápasům, které už nabízí Tipsport nebo Chance. Allwyn nejmenuje všechny týmy stejně jako my, proto zápas spárujeme jen při shodě soutěže, obou týmů a času začátku. Změny mezi kontrolami nevidíme a nic si nevymýšlíme.
 
 </div>
 

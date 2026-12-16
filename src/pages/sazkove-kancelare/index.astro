@@ -27,7 +27,7 @@ const listDate = MF_LIST_DATE.split('-').map(Number).reverse().join('. ');
 const faq = [
   { q: 'Které sázkové kanceláře jsou v Česku legální?', a: `Podle seznamu Ministerstva financí ke dni ${listDate} má povolení pro kurzové sázky ${BETTING_OPERATORS.length} provozovatelů, mimo jiné ${BETTING_OPERATORS.slice(0, 6).map((o) => o.brand).join(', ')}. Celý seznam je na stránce Legální sázkové kanceláře.` },
   { q: 'Je Sazkabet totéž co Allwyn?', a: 'Ano. Sazkabet není samostatná kancelář, je to název kurzových sázek společnosti Allwyn Česko a.s. (dříve Sazka). Adresa sazkabet.cz přesměrovává na kurzové sázky na allwyn.cz a přehled najdeš u Allwynu.' },
-  { q: `Mají ${FEED_NAMES} stejné kurzy?`, a: 'Většinou ano. Chance patří od roku 2013 do skupiny Tipsport a obě kanceláře běží na stejné platformě. Kde se kurzy liší, ukazuje KurzovýRadar u zápasu a na stránce Pohyby kurzů.' },
+  { q: `Mají ${FEED_NAMES} stejné kurzy?`, a: 'Většinou ano. Chance patří od roku 2013 do skupiny Tipsport a obě kanceláře běží na stejné platformě. Allwyn přidáváme jen u vybraných soutěží. Kde se kurzy liší, ukazuje KurzovýRadar u zápasu a na stránce Pohyby kurzů.' },
   { q: 'Která sázková kancelář má nejlepší kurzy?', a: `To neumíme poctivě říct o celém trhu, protože porovnáváme jen ${FEED_NAMES}. U konkrétního zápasu vidíš nejvyšší z aktuálně sledovaných kurzů.` },
   { q: 'Podle čeho je přehled seřazený?', a: 'Podle toho, co o kanceláři víme: nejdřív ty, jejichž kurzy porovnáváme, pak partneři bez kurzů, pak další kanceláře s povolením. Výše provize pořadí neovlivňuje.' },
 ];

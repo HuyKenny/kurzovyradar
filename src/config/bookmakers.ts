@@ -1,6 +1,6 @@
 /**
  * Bookmakers and their three independent states. Never merge them into one switch:
- *  - oddsFeed:  do we import their odds?            (Tipsport and Chance; Allwyn is wired but off until its production key exists)
+ *  - oddsFeed:  do we import their odds?            (Tipsport, Chance; Allwyn for the competitions in config/allwyn-map.ts)
  *  - affiliate: is there an approved partner link?  (Tipsport, Chance, Allwyn, MerkurXtip)
  *  - review:    'published' = full review (partners); 'info' = factual overview with sources, no partner link,
  *               no rating and no bonus figures (Fortuna, Betano, fBET, SYNOTtip, KingsBet, BETX, Betor, bet365).
@@ -32,9 +32,9 @@ export const BOOKMAKERS: Bookmaker[] = [
     logo: { src: '/img/loga/tipsport.webp', w: 186, h: 64 }, site: 'https://www.tipsport.cz' },
   { id: 'chance', name: 'Chance', locative: 'u Chance', oddsFeed: 'active', affiliate: 'approved', review: 'published', color: '#007c4d',
     logo: { src: '/img/loga/chance.webp', w: 227, h: 64 }, site: 'https://www.chance.cz' },
-  // Allwyn: oddsFeed 'none' → 'active' switches its odds feed on (PARTIAL_BOOKS: it only joins events Tipsport/Chance already have).
-  // Not before the production key exists and the guides' "Tipsport a Chance" copy is checked (tests/content.test.ts guards it).
-  { id: 'allwyn', name: 'Allwyn', alias: 'Sazkabet', locative: 'u Allwynu', oddsFeed: 'none', affiliate: 'approved', review: 'published', color: '#1d4757',
+  // Allwyn: odds feed ON since 16. 12. 2026 (PARTIAL_BOOKS: it only joins events Tipsport/Chance already have, in the competitions of
+  // config/allwyn-map.ts). Started on the UAT key at Kenny's request; swap ALLWYN_ODDS_URL/ALLWYN_API_KEY for the production ones when issued.
+  { id: 'allwyn', name: 'Allwyn', alias: 'Sazkabet', locative: 'u Allwynu', oddsFeed: 'active', affiliate: 'approved', review: 'published', color: '#1d4757',
     logo: { src: '/img/loga/allwyn.webp', w: 214, h: 64 }, site: 'https://www.allwyn.cz' },
   { id: 'merkurxtip', name: 'MerkurXtip', locative: 'u MerkurXtipu', oddsFeed: 'none', affiliate: 'approved', review: 'published', color: '#0b3b8f',
     logo: { src: '/img/loga/merkurxtip.webp', w: 128, h: 128 }, site: 'https://www.merkurxtip.cz' },

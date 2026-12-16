@@ -67,7 +67,7 @@ describe('one source of truth for coverage claims', () => {
   });
   it('guides that name the compared books still match the feed (update src/content/pruvodce when FEED_BOOKS changes)', async () => {
     const { FEED_NAMES } = await import('../src/config/coverage');
-    expect(FEED_NAMES).toBe('Tipsport a Chance');
+    expect(FEED_NAMES).toBe('Tipsport, Chance a Allwyn');
   });
 });
 
