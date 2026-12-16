@@ -85,7 +85,7 @@ const faq = [
     {(r.id === 'tipsport' || r.id === 'chance') && <li><a href="/sazkove-kancelare/tipsport-vs-chance/">Tipsport vs Chance</a></li>}
     <li><a href="/pruvodce/jak-poznat-legalni-sazkovou-kancelar/">Jak poznat legální sázkovou kancelář</a></li>
     <li><a href="/pojem/cashout/">Co je cashout</a></li>
-    {REVIEW_ON_KRATKERECENZE[b.id] && <li>Na našem sesterském webu: <a href={REVIEW_ON_KRATKERECENZE[b.id]!.url}>{REVIEW_ON_KRATKERECENZE[b.id]!.anchor}</a></li>}
+    {REVIEW_ON_KRATKERECENZE[b.id] && <li>Na našem sesterském webu: <a href={REVIEW_ON_KRATKERECENZE[b.id]!.url} rel="nofollow">{REVIEW_ON_KRATKERECENZE[b.id]!.anchor}</a></li>}
   </ul>
   <h2>Zdroje</h2>
   <ul>{r.sources.map((s) => <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.label}</a></li>)}</ul>

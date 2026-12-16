@@ -46,6 +46,6 @@ Aplikace umí posílat upozornění na zápasy, kurzy a akce. Každé takové up
 
 ## Kancelář a casino v jedné aplikaci
 
-Některé kanceláře mají v aplikaci nebo vedle ní i online casino se stejným účtem. Casino hry jsou jiný druh hazardní hry s jinými riziky než kurzové sázky. Pokud řešíš casino v mobilu, které z casin s českým povolením mají doloženou aplikaci, shrnuje [přehled casino aplikací na Casinoportal.cz](https://casinoportal.cz/casino-aplikace/).
+Některé kanceláře mají v aplikaci nebo vedle ní i online casino se stejným účtem. Casino hry jsou jiný druh hazardní hry s jinými riziky než kurzové sázky. Pokud řešíš casino v mobilu, které z casin s českým povolením mají doloženou aplikaci, shrnuje <a href="https://casinoportal.cz/casino-aplikace/" rel="nofollow">přehled casino aplikací na Casinoportal.cz</a>.
 
 Pokud sázení přestává být zábava, přečti si stránku [Odpovědné hraní](/odpovedne-hrani/).
