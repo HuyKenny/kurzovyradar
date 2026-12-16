@@ -16,6 +16,7 @@ const { series, from, to, gaps = [], label, id, w = 680, h = 280 } = Astro.props
 const STYLE: Record<FeedBook, { color: string; dash?: string; marker: 'circle' | 'square' }> = {
   tipsport: { color: '#1f6fe0', marker: 'circle' },
   chance: { color: '#0e6b47', dash: '6 4', marker: 'square' },
+  allwyn: { color: '#1d4757', dash: '2 3', marker: 'circle' }, // Allwyn brand colour, dotted so it stays apart from Chance's green
 };
 const W = w, H = h, L = 46, R = 10, T = 12, B = 28;
 const vals = series.flatMap((s) => s.points.map((p) => p.odds));

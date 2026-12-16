@@ -8,7 +8,7 @@
  * Link targets live in wrangler vars (TIPSPORT_URL, CHANCE_URL, ALLWYN_URL, MERKURXTIP_URL) and are read only by /go/.
  */
 export type BookId = 'tipsport' | 'chance' | 'allwyn' | 'merkurxtip' | 'fortuna' | 'betano' | 'fbet' | 'synottip' | 'kingsbet' | 'betx' | 'betor' | 'bet365';
-export type FeedBook = 'tipsport' | 'chance';
+export type FeedBook = 'tipsport' | 'chance' | 'allwyn';
 
 export interface Bookmaker {
   id: BookId;

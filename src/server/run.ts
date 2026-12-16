@@ -4,6 +4,8 @@
  */
 import { FEED_BOOKS, type FeedBook } from '../config/bookmakers';
 import { fetchMatches } from './providers/platform';
+import { fetchAllwyn } from './providers/allwyn';
+import { toSourceAllwyn } from './normalize/allwyn';
 import { toSource } from './normalize/source';
 import { storeBook, recordFailure, type BookOutcome } from './store/import';
 import { derive, cleanup } from './store/derive';
@@ -13,10 +15,12 @@ import { settings, type Env, type ProviderResult, type SourceMatch } from './typ
 const PROVIDERS: Record<FeedBook, (env: Env, days: number) => Promise<unknown[]>> = {
   tipsport: (env, days) => fetchMatches('partners.tipsport.cz', env.TIPSPORT_CLIENT_ID, env.TIPSPORT_CLIENT_SECRET, days),
   chance: (env, days) => fetchMatches('partners.chance.cz', env.CHANCE_API_USER, env.CHANCE_API_PASS, days),
+  allwyn: (env, days) => fetchAllwyn(env.ALLWYN_ODDS_URL ?? '', env.ALLWYN_API_KEY ?? '', days),
 };
 
 export function normalize(book: FeedBook, raw: unknown[], fetchedAt: number): ProviderResult {
-  const matches = raw.map((r) => toSource(book, r as Record<string, unknown>)).filter((x): x is SourceMatch => !!x);
+  const conv = (r: unknown) => (book === 'allwyn' ? toSourceAllwyn(r as Record<string, unknown>) : toSource(book, r as Record<string, unknown>));
+  const matches = raw.map(conv).filter((x): x is SourceMatch => !!x);
   return { book, fetchedAt, matches, rawCount: raw.length };
 }
 

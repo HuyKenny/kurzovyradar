@@ -61,6 +61,9 @@ export interface Env {
   TIPSPORT_URL: string;
   CHANCE_URL: string;
   ALLWYN_URL: string;
+  /** Odds feed (not the partner link above): API gateway base, e.g. https://apigw.allwyn.cz/openbet/orchestrations, and its subscription key. */
+  ALLWYN_ODDS_URL?: string;
+  ALLWYN_API_KEY?: string;
   MERKURXTIP_URL: string;
   ENVIRONMENT: string;
   DEMO?: string;
