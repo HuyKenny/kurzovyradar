@@ -51,6 +51,7 @@ MAX_AGE_S = 2 * 3600     # an unchanged upcoming match page is re-rendered at le
 THREADS = int(os.environ.get('KR_RENDER_THREADS', '3'))   # workerd renders one page at a time (~0.27 s on the Pi); more threads only queue
 SHARDS = 256
 SECRETS = ('TIPSPORT_CLIENT_ID', 'TIPSPORT_CLIENT_SECRET', 'CHANCE_API_USER', 'CHANCE_API_PASS')
+OPTIONAL = ('ALLWYN_ODDS_URL', 'ALLWYN_API_KEY')  # Allwyn odds feed: both or neither (the import records a failure for Allwyn when missing)
 # Listing pages whose query variants are pre-rendered (filters, pages of a list); the edge Worker serves them for `?…`.
 VARIANT_CAP = {'/': 6, '/kurzy/': 60, '/radar/': 60, '/dnes/': 30}
 SPORT_VARIANT_CAP = 20
@@ -78,7 +79,8 @@ def dev_vars():
     have = {k: os.environ.get(k, '') for k in SECRETS}
     p = APP / '.dev.vars'
     if all(have.values()):
-        p.write_text(''.join(f'{k}={json.dumps(v)}\n' for k, v in have.items()) + 'ENVIRONMENT="production"\n')
+        extra = {k: os.environ.get(k, '') for k in OPTIONAL if os.environ.get(k, '')}
+        p.write_text(''.join(f'{k}={json.dumps(v)}\n' for k, v in {**have, **extra}.items()) + 'ENVIRONMENT="production"\n')
         p.chmod(0o600)
     elif not p.exists():
         sys.exit('no credentials: set TIPSPORT_CLIENT_ID/SECRET + CHANCE_API_USER/PASS or create .dev.vars')

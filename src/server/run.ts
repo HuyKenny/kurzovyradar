@@ -69,7 +69,7 @@ export async function runImport(env: Env, db: Db = env.DB as unknown as Db, now 
         continue;
       }
       const out = await storeBook(db, r.value, cfg, now);
-      report.books.push({ book: out.book, status: out.status, seen: out.seen, changed: out.changed, error: out.error,
+      report.books.push({ book: out.book, status: out.status, seen: out.seen, changed: out.changed, error: out.error, unpaired: out.unpaired,
         rowsRead: out.meter.read, rowsWritten: out.meter.written, queries: out.meter.queries, ms: Date.now() - t0 });
     } catch (e) {
       const msg = String(e instanceof Error ? e.message : e);

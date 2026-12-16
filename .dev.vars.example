@@ -3,4 +3,7 @@ TIPSPORT_CLIENT_ID=
 TIPSPORT_CLIENT_SECRET=
 CHANCE_API_USER=
 CHANCE_API_PASS=
+# Allwyn odds (optional until Allwyn issues the production key): gateway base incl. /openbet/orchestrations, and subscription key.
+ALLWYN_ODDS_URL=
+ALLWYN_API_KEY=
 ENVIRONMENT="development"

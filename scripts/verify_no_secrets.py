@@ -12,7 +12,7 @@ from pathlib import Path
 
 APP = Path(__file__).resolve().parent.parent
 NAMES = ['TIPSPORT_CLIENT_ID', 'TIPSPORT_CLIENT_SECRET', 'CHANCE_API_USER', 'CHANCE_API_PASS', 'CLOUDFLARE_API_TOKEN', 'STATE_KEY',
-         'CF_GLOBAL_API_KEY', 'CF_API_KEY', 'CF_API_TOKEN_KURZOVYRADAR']
+         'CF_GLOBAL_API_KEY', 'CF_API_KEY', 'CF_API_TOKEN_KURZOVYRADAR', 'ALLWYN_API_KEY']
 
 
 def values():

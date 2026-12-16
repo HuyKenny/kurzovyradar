@@ -6,7 +6,7 @@
  *  - an outcome or match that vanishes from the feed gets removed_at once — nothing is deleted;
  *  - a failed book leaves its last valid data untouched; the other book is stored independently.
  */
-import { FEED_BOOKS, type FeedBook } from '../../config/bookmakers';
+import { FEED_BOOKS, PARTIAL_BOOKS, type FeedBook } from '../../config/bookmakers';
 import { canPair, type PairFacts } from '../normalize/pair';
 import { eventSlug } from '../normalize/participants';
 import { COMPETITIONS } from '../../config/competitions';
@@ -24,7 +24,7 @@ interface OfferRow {
   min_odds: number; min_at: number; max_odds: number; max_at: number; changed_at: number; src_ts: number; removed_at: number | null;
 }
 
-export interface BookOutcome { book: FeedBook; status: 'ok' | 'skipped' | 'error'; seen: number; changed: number; error?: string }
+export interface BookOutcome { book: FeedBook; status: 'ok' | 'skipped' | 'error'; seen: number; changed: number; error?: string; /** PARTIAL_BOOKS only: matches with no counterpart at another book (not stored). */ unpaired?: number }
 
 const offerKey = (o: { event_id: number; book: string; market: string; outcome: string }) => `${o.event_id}|${o.book}|${o.market}|${o.outcome}`;
 
@@ -89,6 +89,7 @@ export async function storeBook(db: Db, res: ProviderResult, cfg: Settings, now:
   const touchedEvents = new Set<number>();
   const seenSources = new Set<string>();
   const seenOffers = new Set<string>();
+  let unpaired = 0;
   const t = res.fetchedAt;
 
   // De-duplicate the response itself (same id twice → keep the first).
@@ -113,6 +114,7 @@ export async function storeBook(db: Db, res: ProviderResult, cfg: Settings, now:
         if (evs.length === 1) eventId = evs[0];
       }
       if (eventId === undefined) {
+        if (PARTIAL_BOOKS.includes(book)) { unpaired++; continue; } // joins existing events only, never creates one
         const compId = comps.get(s.competition);
         if (!compId || newEvents.length >= cfg.maxNewEvents) continue;
         const e: EventRow = { id: nextId++, slug: eventSlug(s.home, s.away), sport: s.sport, competition_id: compId, home: s.home, away: s.away, start_at: s.startAt, market: s.market };
@@ -227,7 +229,7 @@ export async function storeBook(db: Db, res: ProviderResult, cfg: Settings, now:
   const changed = historyRows.length;
   await db.prepare("UPDATE import_runs SET finished_at = ?, status = 'ok', matches_seen = ?, offers_changed = ?, rows_read = ?, rows_written = ? WHERE id = ?")
     .bind(Math.floor(Date.now() / 1000), unique.size, changed, m.read, m.written, runId).run();
-  return { book, status: 'ok', seen: unique.size, changed, meter: m };
+  return { book, status: 'ok', seen: unique.size, changed, ...(PARTIAL_BOOKS.includes(book) ? { unpaired } : {}), meter: m };
 }
 
 function offerValues(o: OfferRow): unknown[] {

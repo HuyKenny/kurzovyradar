@@ -121,3 +121,66 @@ describe('fetchAllwyn', () => {
     expect(await fetchAllwyn('https://gw', 'K', 7)).toEqual([]); // a genuinely empty window is fine
   });
 });
+
+// ---- the import: Allwyn joins existing events and never creates one ----
+import { testDb } from './d1';
+import { storeBook } from '../src/server/store/import';
+import { derive } from '../src/server/store/derive';
+import { settings, type ProviderResult, type SourceMatch } from '../src/server/types';
+import { normalize } from '../src/server/run';
+
+const cfg = settings({});
+const T0 = 1_800_000_000;
+const KICK = T0 + 2 * 86400;
+const src = (book: 'tipsport' | 'chance' | 'allwyn', over: Partial<SourceMatch> = {}, odds: [number, number, number] = [2100, 3400, 3500]): SourceMatch => ({
+  book, srcId: book === 'allwyn' ? '777' : '100', sport: 'fotbal', competition: 'bundesliga', srcCompetition: 'x', home: 'Bayern München', away: 'Bremen',
+  startAt: KICK, path: '', market: '1x2', marketName: 'Výsledek zápasu',
+  outcomes: [{ outcome: '1', odds: odds[0], enabled: true }, { outcome: 'x', odds: odds[1], enabled: true }, { outcome: '2', odds: odds[2], enabled: true }], ...over,
+});
+const result = (book: 'tipsport' | 'allwyn', at: number, matches: SourceMatch[]): ProviderResult => ({ book, fetchedAt: at, matches, rawCount: matches.length });
+const n = (db: ReturnType<typeof testDb>, sql: string) => Number((db.raw.prepare(sql).get() as { n: number }).n);
+
+describe('Allwyn in the import', () => {
+  it('pairs onto the Tipsport event by competition, kick-off and aliased names (different ids)', async () => {
+    const db = testDb();
+    await storeBook(db, result('tipsport', T0, [src('tipsport')]), cfg, T0);
+    const r = await storeBook(db, result('allwyn', T0 + 5, [src('allwyn', {}, [2000, 3500, 3600])]), cfg, T0 + 5);
+    expect(r).toMatchObject({ status: 'ok', seen: 1, unpaired: 0 });
+    expect(n(db, 'SELECT COUNT(*) n FROM events')).toBe(1);
+    expect(n(db, "SELECT COUNT(*) n FROM event_sources WHERE book = 'allwyn' AND mismatch = 0")).toBe(1);
+    expect(n(db, "SELECT COUNT(*) n FROM offers WHERE book = 'allwyn'")).toBe(3);
+  });
+
+  it('never creates an event: a match nobody else offers is counted as unpaired and stores nothing', async () => {
+    const db = testDb();
+    await storeBook(db, result('tipsport', T0, [src('tipsport')]), cfg, T0);
+    const r = await storeBook(db, result('allwyn', T0 + 5, [src('allwyn', { home: 'Bayern Munich' }), src('allwyn', { srcId: '778', home: 'Dortmund', away: 'Leipzig' })]), cfg, T0 + 5);
+    expect(r).toMatchObject({ status: 'ok', unpaired: 2 });
+    expect(n(db, 'SELECT COUNT(*) n FROM events')).toBe(1);
+    expect(n(db, "SELECT COUNT(*) n FROM event_sources WHERE book = 'allwyn'")).toBe(0);
+    expect(n(db, "SELECT COUNT(*) n FROM offers WHERE book = 'allwyn'")).toBe(0);
+  });
+
+  it('an Allwyn-only run on an empty database creates nothing', async () => {
+    const db = testDb();
+    const r = await storeBook(db, result('allwyn', T0, [src('allwyn')]), cfg, T0);
+    expect(r.unpaired).toBe(1);
+    expect(n(db, 'SELECT COUNT(*) n FROM events')).toBe(0);
+  });
+
+  it('shows up in the snapshot next to Tipsport and tracks its own price changes', async () => {
+    const db = testDb();
+    await storeBook(db, result('tipsport', T0, [src('tipsport')]), cfg, T0);
+    await storeBook(db, result('allwyn', T0 + 5, [src('allwyn', {}, [2000, 3500, 3600])]), cfg, T0 + 5);
+    await storeBook(db, result('allwyn', T0 + 905, [src('allwyn', {}, [2050, 3500, 3600])]), cfg, T0 + 905);
+    expect(n(db, "SELECT COUNT(*) n FROM odds_history WHERE book = 'allwyn'")).toBe(4); // 3 first prices + 1 change
+    const d = await derive(db, cfg, T0 + 910);
+    expect(d.events).toBe(1);
+  });
+
+  it('normalize() routes Allwyn rows through the Allwyn converter and drops the ones it cannot read', () => {
+    const r = normalize('allwyn', [event(), { id: '1' }, null], T0);
+    expect(r.rawCount).toBe(3);
+    expect(r.matches.map((m) => m.srcId)).toEqual(['15662']);
+  });
+});

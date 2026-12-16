@@ -1,6 +1,6 @@
 /**
  * Bookmakers and their three independent states. Never merge them into one switch:
- *  - oddsFeed:  do we import their odds?            (only Tipsport and Chance today)
+ *  - oddsFeed:  do we import their odds?            (Tipsport and Chance; Allwyn is wired but off until its production key exists)
  *  - affiliate: is there an approved partner link?  (Tipsport, Chance, Allwyn, MerkurXtip)
  *  - review:    'published' = full review (partners); 'info' = factual overview with sources, no partner link,
  *               no rating and no bonus figures (Fortuna, Betano, fBET, SYNOTtip, KingsBet, BETX, Betor, bet365).
@@ -32,6 +32,8 @@ export const BOOKMAKERS: Bookmaker[] = [
     logo: { src: '/img/loga/tipsport.webp', w: 186, h: 64 }, site: 'https://www.tipsport.cz' },
   { id: 'chance', name: 'Chance', locative: 'u Chance', oddsFeed: 'active', affiliate: 'approved', review: 'published', color: '#007c4d',
     logo: { src: '/img/loga/chance.webp', w: 227, h: 64 }, site: 'https://www.chance.cz' },
+  // Allwyn: oddsFeed 'none' → 'active' switches its odds feed on (PARTIAL_BOOKS: it only joins events Tipsport/Chance already have).
+  // Not before the production key exists and the guides' "Tipsport a Chance" copy is checked (tests/content.test.ts guards it).
   { id: 'allwyn', name: 'Allwyn', alias: 'Sazkabet', locative: 'u Allwynu', oddsFeed: 'none', affiliate: 'approved', review: 'published', color: '#1d4757',
     logo: { src: '/img/loga/allwyn.webp', w: 214, h: 64 }, site: 'https://www.allwyn.cz' },
   { id: 'merkurxtip', name: 'MerkurXtip', locative: 'u MerkurXtipu', oddsFeed: 'none', affiliate: 'approved', review: 'published', color: '#0b3b8f',
@@ -58,5 +60,11 @@ export const BOOKMAKERS: Bookmaker[] = [
 export const BOOK = Object.fromEntries(BOOKMAKERS.map((b) => [b.id, b])) as Record<BookId, Bookmaker>;
 /** Books whose odds we import, in display order. */
 export const FEED_BOOKS: FeedBook[] = BOOKMAKERS.filter((b) => b.oddsFeed === 'active').map((b) => b.id as FeedBook);
+/**
+ * Books that only join events another book already created. Allwyn has its own ids, its own team spellings and (for now) a
+ * hand-kept competition and alias list, so an Allwyn match without a Tipsport/Chance counterpart is skipped instead of becoming
+ * a second card for the same match under another name. Counted per run as `unpaired`.
+ */
+export const PARTIAL_BOOKS: FeedBook[] = ['allwyn'];
 export const isFeedBook = (s: string): s is FeedBook => (FEED_BOOKS as string[]).includes(s);
 export const PARTNERS = BOOKMAKERS.filter((b) => b.affiliate === 'approved');
