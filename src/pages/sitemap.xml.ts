@@ -7,10 +7,22 @@ import { TERMS } from '../config/glossary';
 import { BONUSES } from '../config/bonuses';
 import { isFresh } from '../lib/bonus';
 import { upcoming, listable, cfg, now } from '../lib/data';
+import type { EventView } from '../server/view';
 
 export const prerender = false;
 
 /** Only published, indexable pages: no filters, favourites, search, demo, or competitions without matches. */
+function eventLastmod(e: EventView): string | undefined {
+  let last = 0;
+  for (const b of Object.values(e.books)) {
+    for (const o of Object.values(b?.outcomes ?? {})) {
+      if (!o) continue;
+      last = Math.max(last, o.changedAt || 0, o.firstAt || 0, o.removedAt ?? 0);
+    }
+  }
+  return last > 0 ? new Date(last * 1000).toISOString().replace(/\.\d{3}Z$/, '+00:00') : undefined;
+}
+
 export const GET: APIRoute = async () => {
   const up = await upcoming();
   const t = now();
@@ -22,7 +34,8 @@ export const GET: APIRoute = async () => {
     ...sportsIn(events).map((s) => ({ loc: s.path })),
     // Only competitions with matches: an empty one is noindex (a page without matches is thin) and so does not belong here.
     ...competitionsIn(events).map((c) => ({ loc: `/souteze/${c.slug}/` })),
-    ...events.map((e) => ({ loc: e.url })),
+    // lastmod of a match = the last real change of the prices shown on it (offer changed / removed), never the import time.
+    ...events.map((e) => ({ loc: e.url, lastmod: eventLastmod(e) })),
     ...BONUSES.filter((b) => isFresh(b, Date.now())).map((b) => ({ loc: `/bonusy/${b.book}/` })),
     { loc: '/sazkove-kancelare/' },
     { loc: '/sazkove-kancelare/srovnani/' },
