@@ -103,6 +103,22 @@ async function go(request, env, ctx, url, book) {
   return redirect(target ?? `/sazkove-kancelare/${book}/`);
 }
 
+// Old URLs with a fixed new home (404 inventory 22. 12. 2026, ~/ai/reports/404-2026-12-22/).
+export const LEGACY = {
+  '/sitemap_index.xml': '/sitemap.xml',
+  '/sitemap-index.xml': '/sitemap.xml',
+  '/co-znamena-pohyb-kurzu/': '/pruvodce/pohyb-kurzu/',
+  '/soutez/2-nizozemska-liga/': '/fotbal/',
+};
+// Keep in step with the Sport type in src/config/competitions.ts (competition slugs start with the sport id).
+export const SPORTS = new Set(['fotbal', 'hokej', 'basketbal', 'tenis', 'volejbal', 'americky-fotbal', 'stolni-tenis', 'hazena', 'esporty', 'bojove-sporty', 'box',
+  'florbal', 'rugby', 'sipky', 'futsal', 'badminton', 'baseball', 'vodni-polo', 'kriket', 'snooker', 'squash']);
+/** Sport hub candidates for a competition slug, the longer prefix first ("stolni-tenis-x" → stolni-tenis, not tenis). */
+export function sportsOf(slug) {
+  const t = slug.split('-');
+  return [t.slice(0, 2).join('-'), t[0]].filter((s, i, a) => SPORTS.has(s) && a.indexOf(s) === i);
+}
+
 async function tipsportMatch(env, url, id) {
   if (!/^\d{4,12}$/.test(id)) return redirect('/kurzy/', 302, 'public, max-age=300');
   const to = (await json(env, url.origin, `/_data/tz/${shard(Number(id))}.json`))?.[id];
@@ -150,6 +166,18 @@ export default {
       // A wrong or old slug → the match's own URL first (if that page is gone too, the next request lands here with path === ev.u).
       if (ev?.u && ev.u !== (path.endsWith('/') ? path : `${path}/`)) return redirect(ev.u, 301, 'public, max-age=3600');
       if (ev?.c) return redirect(`/souteze/${ev.c}/`, 301, 'public, max-age=86400');
+    }
+    const legacy = LEGACY[path] ?? LEGACY[`${path}/`];
+    if (legacy) return redirect(legacy, 301, 'public, max-age=86400');
+    // A competition without a page any more (season over, one-off tournament): its sport hub, else the competition list.
+    // Competitions come back as static files, which the assets layer serves before this code ever runs.
+    m = /^\/souteze\/([a-z0-9-]+)\/?$/.exec(path);
+    if (m) {
+      for (const sport of sportsOf(m[1])) {
+        const hub = await env.ASSETS.fetch(new Request(`${url.origin}/${sport}/`, { method: 'HEAD' }));
+        if (hub.ok) return redirect(`/${sport}/`, 301, 'public, max-age=3600');
+      }
+      return redirect('/souteze/', 301, 'public, max-age=3600');
     }
     // The 404 page (not_found_handling "none": with "404-page" Cloudflare would answer misses itself and the redirects above
     // would never run). /404.html is served as /404/ under html_handling "force-trailing-slash".
