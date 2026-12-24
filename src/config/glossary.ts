@@ -66,7 +66,7 @@ export const TERMS: Term[] = [
   { slug: 'remiza-bez-sazky', term: 'Remíza bez sázky', short: 'Sázka na vítěze zápasu, při které se při remíze vrací vklad.',
     body: ['Kurz je nižší než u 1X2, protože remíza není prohra. Přesná pravidla (kdy se vrací vklad) určuje kancelář.'], see: ['1x2'], link: { href: '/pruvodce/sazka-bez-remizy/', label: 'Sázka bez remízy podrobně' } },
   { slug: 'live-sazka', term: 'Live sázka', short: 'Sázka vsazená během zápasu, kdy kurzy průběžně reagují na dění.',
-    body: ['Kurz se mění po každé větší události. My zatím sledujeme jen předzápasové kurzy, které se mění méně často.'], see: ['predzapasova-sazka'] },
+    body: ['Kurz se mění po každé větší události. My zatím sledujeme jen předzápasové kurzy, které se mění méně často.'], see: ['predzapasova-sazka'], link: { href: '/pruvodce/live-sazky-jak-funguji/', label: 'Live sázky podrobně' } },
   { slug: 'predzapasova-sazka', term: 'Předzápasová sázka', short: 'Sázka vsazená před začátkem zápasu. Na KurzovémRadaru sledujeme právě předzápasové kurzy.',
     body: ['Kurzy se dál mění až do výkopu, ale mění se pomaleji než při live sázení. Naše kontroly probíhají každých 15 minut, změny mezi kontrolami nevidíme.'], see: ['live-sazka'], link: { href: '/radar/', label: 'Pohyby kurzů' } },
   { slug: 'zakladni-hraci-doba', term: 'Základní hrací doba', short: 'Regulérní délka zápasu bez prodloužení a penaltového rozstřelu. Ve fotbale 90 minut a nastavení, v hokeji 60 minut.',

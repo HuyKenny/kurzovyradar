@@ -23,7 +23,7 @@ faq:
 
 ## Jak cash out funguje
 
-Sázku máš vsazenou a zápas běží nebo se blíží. Kancelář ti u tiketu ukáže tlačítko s částkou. Když ji přijmeš, sázka se uzavře a částka se připíše na konto. Když ne, sázka běží dál a vyhodnotí se běžně.
+Sázku máš vsazenou a zápas běží nebo se blíží. Kancelář ti u tiketu ukáže tlačítko s částkou, která se hýbe stejně jako kurzy u [live sázek](/pruvodce/live-sazky-jak-funguji/). Když ji přijmeš, sázka se uzavře a částka se připíše na konto. Když ne, sázka běží dál a vyhodnotí se běžně.
 
 **Příklad (vymyšlený):** vsadíš 100 Kč na kurz 3,00, možná výplata je 300 Kč. Tvůj tým vede a kancelář nabídne cash out 220 Kč. Přijmeš-li ho, máš 220 Kč jistě. Pokud sázku necháš, vyhraješ 300 Kč, nebo nedostaneš nic, když tým vedení neudrží. Rozdíl mezi 300 a 220 Kč je cena jistoty.
 

@@ -48,6 +48,8 @@ const GUIDES = {
   'surebet-a-holandska-sazka': [6077797, 'Zlaté váhy na stole vedle notebooku'],
   'vstupni-bonus-jak-funguje': [13975260, 'Dva zabalené dárky s mašlí'],
   'zakladni-hraci-doba-vs-prodlouzeni': [6847292, 'Hokejová branka uprostřed prázdného kluziště'],
+  'live-sazky-jak-funguji': [36799150, 'Muž gestikuluje před televizí s fotbalovým přenosem'],
+  'sazky-na-mma-a-bojove-sporty': [28560745, 'Dva zápasníci MMA při výměně úderů v kleci'],
   'zdaneni-vyher-ze-sazek': [7821688, 'Daňové formuláře s kalkulačkou a lupou'],
 };
 
