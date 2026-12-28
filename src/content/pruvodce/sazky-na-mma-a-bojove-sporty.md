@@ -80,4 +80,4 @@ Na **Oktagon** a UFC vypisují české kanceláře většinu karty, u hlavních 
 
 Jeden večer má i přes deset zápasů a každý vypadá jako příležitost. Vyber si nejvýš dva, které opravdu znáš, a částku si urči předem. Skládat celou kartu do jednoho tiketu je nejrychlejší cesta k prohře: pět favoritů po 1,30 dohromady vyjde zhruba jednou ze čtyř pokusů. Víc v průvodci [rozpočet a limity](/pruvodce/rozpocet-a-limity-pri-sazeni/).
 
-Sázení je placená zábava jen pro dospělé. Když přestává být zábavou, pomoc najdeš na stránce [odpovědné hraní](/odpovedne-hrani/).
+Podobně jednoduchou nabídku mají i šipky, viz [pravidla šipek a sázky na ně](/pruvodce/sipky-pravidla/). Sázení je placená zábava jen pro dospělé. Když přestává být zábavou, pomoc najdeš na stránce [odpovědné hraní](/odpovedne-hrani/).

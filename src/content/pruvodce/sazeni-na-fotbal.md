@@ -40,4 +40,4 @@ Sázíš na vítěze a při remíze se vklad vrací. Kurz je nižší než u 1X2
 - **Porovnávání kurzů.** Porovnávej jen úplně stejnou sázku. Postup popisuje [Jak porovnávat kurzy](/pruvodce/porovnavani-stejnych-sazek/).
 - **Kurz není předpověď.** Kurz je cena sázky, ne vyjádření šance, že výsledek nastane. V kurzu je i [marže kanceláře](/pojem/marze/).
 
-Aktuální kurzy na fotbal najdeš ve [fotbalovém přehledu](/fotbal/).
+Nejsi si jistý pravidlem, kvůli kterému se ruší nejvíc gólů? Přečti si, [co je ofsajd](/pruvodce/ofsajd/). Aktuální kurzy na fotbal najdeš ve [fotbalovém přehledu](/fotbal/).

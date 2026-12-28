@@ -34,4 +34,4 @@ U těchto sázek se vždy ověř v pravidlech, zda se počítá jen základní h
 - U srovnání kurzů porovnávej stejnou sázku se **stejným vyhodnocením**.
 - Kurz je cena sázky, ne předpověď výsledku.
 
-Aktuální kurzy na hokej najdeš v [hokejovém přehledu](/hokej/).
+Jak funguje modrá čára a odložené pískání, vysvětluje článek [co je ofsajd](/pruvodce/ofsajd/). Aktuální kurzy na hokej najdeš v [hokejovém přehledu](/hokej/).

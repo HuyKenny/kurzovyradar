@@ -51,6 +51,8 @@ const GUIDES = {
   'live-sazky-jak-funguji': [36799150, 'Muž gestikuluje před televizí s fotbalovým přenosem'],
   'sazky-na-mma-a-bojove-sporty': [28560745, 'Dva zápasníci MMA při výměně úderů v kleci'],
   'zdaneni-vyher-ze-sazek': [7821688, 'Daňové formuláře s kalkulačkou a lupou'],
+  'ofsajd': [37546697, 'Asistentka rozhodčího s praporkem u postranní čáry'],
+  'sipky-pravidla': [2423222, 'Hráč v čepici míří šipkou na terč na cihlové zdi'],
 };
 
 const api = (path) => fetch(`https://api.pexels.com/v1${path}`, { headers: { Authorization: KEY } }).then((r) => {
