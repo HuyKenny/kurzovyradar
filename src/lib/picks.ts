@@ -11,7 +11,7 @@
  * plays no part. Nothing here predicts results: no win probabilities, no "value" scores. A separately validated
  * prediction model could later add its own reason type ('model'); none exists today.
  */
-import { BOOK, FEED_BOOKS, type FeedBook } from '../config/bookmakers';
+import { BOOK, FEED_BOOKS, type FeedBook, linkOnlyComps, type BookId } from '../config/bookmakers';
 import { COMPETITIONS } from '../config/competitions';
 import { atBooks, outcomesFor } from './ticket';
 import { isCurrent } from '../server/store/derive';
@@ -205,4 +205,17 @@ export function higherAt(book: FeedBook, up: UpcomingSnapshot, now: number, cfg:
 /** Matches with a current price at `book`, soonest first. */
 export function offeredBy(book: FeedBook, up: UpcomingSnapshot, now: number, cfg: Settings): EventView[] {
   return up.events.filter((ev) => ev.startAt > now && outcomesFor(ev).some((o) => isCurrent(ev, book, o, up.books, now, cfg)));
+}
+
+/**
+ * Upcoming matches in the competitions of a link-only partner (config LINK_ONLY), for the block that points to it without a price.
+ * Order: the config's competition order inside each round, one match per competition per round, so three cards show three competitions.
+ */
+export function linkOnlyMatches(book: BookId, up: UpcomingSnapshot, now: number, cfg: Settings, limit = 3, filter?: (ev: EventView) => boolean): EventView[] {
+  const comps = linkOnlyComps(book);
+  const open = up.events.filter((ev) => ev.startAt > now && comps.includes(ev.comp) && (!filter || filter(ev)) && outcomesFor(ev).some((o) => pricesFor(ev, o, up, now, cfg).length))
+    .sort((a, b) => a.startAt - b.startAt);
+  const round = new Map<string, number>();
+  return open.map((ev) => { const r = round.get(ev.comp) ?? 0; round.set(ev.comp, r + 1); return { ev, r }; })
+    .sort((a, b) => a.r - b.r || comps.indexOf(a.ev.comp) - comps.indexOf(b.ev.comp)).slice(0, limit).map((x) => x.ev);
 }

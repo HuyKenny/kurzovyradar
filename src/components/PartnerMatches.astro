@@ -1,0 +1,58 @@
+---
+// "Vsaď si i u Allwynu": matches in competitions a partner offers while we have no trustworthy feed of its prices. Shows the prices we do
+// compare (Tipsport, Chance) and a marked partner link, never a price of the partner. Renders nothing once its odds feed is active.
+import { BOOK, FEED_BOOKS, type BookId } from '../config/bookmakers';
+import { FEED_GENITIVE } from '../config/coverage';
+import { stubColor } from '../config/competitions';
+import { kickoff, odds as fmt } from '../lib/format';
+import { outcomeLabel } from '../lib/market';
+import { outcomesFor } from '../lib/ticket';
+import { linkOnlyMatches, pricesFor } from '../lib/picks';
+import type { EventView, UpcomingSnapshot } from '../server/view';
+import type { Settings } from '../server/types';
+import Art from './Art.astro';
+import BonusNotice from './BonusNotice.astro';
+import Icon from './Icon.astro';
+interface Props { book: BookId; up: UpcomingSnapshot; now: number; cfg: Settings; place: string; limit?: number; filter?: (ev: EventView) => boolean; /** Cards only, for a page that has its own heading and notice. */ bare?: boolean; class?: string }
+const { book, up, now, cfg, place, limit = 3, filter, bare = false, class: cls = 'mt-10' } = Astro.props;
+const b = BOOK[book];
+const genitive = b.locative.replace(/^u /, '');
+const list = linkOnlyMatches(book, up, now, cfg, limit, filter);
+const id = `h-${book}-zapasy`;
+---
+{list.length > 0 && (
+  <section class={cls} aria-labelledby={bare ? undefined : id} aria-label={bare ? `Zápasy ${b.locative}` : undefined} data-partner-matches={book}>
+    {!bare && <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
+      <div class="max-w-[70ch]">
+        <h2 id={id} class="m-0">Vsaď si i {b.locative}</h2>
+        <p class="mt-2 mb-0 text-ink-2">Tyhle soutěže má v nabídce i {b.name}. Jeho kurzy zatím neporovnáváme, takže tu vidíš kurzy {FEED_GENITIVE} a ten jeho si otevřeš u něj.</p>
+      </div>
+      <a href={`/sazkove-kancelare/${book}/#zapasy`} class="font-bold inline-flex items-center gap-1 min-h-[44px]">Další zápasy<Icon name="arrow-right" size={16} /></a>
+    </div>}
+    <div class:list={['grid gap-5', bare ? 'md:grid-cols-2' : 'md:grid-cols-2 lg:grid-cols-3']}>
+      {list.map((ev) => (
+        <article class="ticket flex flex-col" data-partner-match={ev.id}>
+          <div class="ticket__stub" style={`background:${stubColor(ev.comp, ev.sport)}`}>
+            <Art name={ev.sport} size={20} />
+            <span class="truncate">{ev.compName}</span>
+            <time class="ml-auto shrink-0 num normal-case tracking-normal text-[0.95rem]" datetime={new Date(ev.startAt * 1000).toISOString()}>{kickoff(ev.startAt, now)}</time>
+          </div>
+          <div class="p-4 flex flex-col gap-3 flex-1">
+            <h3 class="m-0 text-[1.2rem] leading-snug"><a href={ev.url} class="text-ink no-underline hover:underline">{ev.home} vs {ev.away}</a></h3>
+            <div>
+              <p class="m-0 mb-1 text-[0.85rem] text-ink-2">Nejvyšší kurz {FEED_BOOKS.map((x) => BOOK[x].locative).join(' nebo ')}{outcomeLabel(ev.sport, 'x', ev.home, ev.away).includes('60 minutách') && ', stav po 60 minutách'}</p>
+              <dl class:list={['grid gap-2 m-0 text-center', outcomesFor(ev).length === 2 ? 'grid-cols-2' : 'grid-cols-3']}>
+                {outcomesFor(ev).map((o) => { const p = pricesFor(ev, o, up, now, cfg)[0]; return (
+                  <div class="border border-line rounded-[9px] px-1 py-1.5 min-w-0"><dt class="text-[0.82rem] text-ink-2 truncate">{o === 'x' ? 'Remíza' : outcomeLabel(ev.sport, o, ev.home, ev.away)}</dt><dd class="num m-0 font-bold text-[1.15rem]">{p ? fmt(p.odds) : '–'}</dd></div>
+                ); })}
+              </dl>
+            </div>
+            <a href={`/go/${book}/?e=${ev.id}&p=${place}`} rel="sponsored nofollow" class="btn btn--sm mt-auto self-start">Zobrazit kurz {b.locative}<Icon name="external-link" size={16} /></a>
+          </div>
+        </article>
+      ))}
+    </div>
+    <p class="mt-4 mb-2 text-[0.9rem] text-ink-2">Odkaz vede na hlavní stránku {genitive}, zápas si tam najdi podle názvu týmů. Jestli ho právě vypisuje a za jaký kurz, uvidíš až tam.</p>
+    {!bare && <BonusNotice />}
+  </section>
+)}

@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'vitest';
-import { higherAt, offeredBy } from '../src/lib/picks';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { FEED_BOOKS } from '../src/config/bookmakers';
+import { higherAt, linkOnlyMatches, offeredBy } from '../src/lib/picks';
 import { teamName, toSourceAllwyn } from '../src/server/normalize/allwyn';
 import { settings } from '../src/server/types';
 import type { EventView, OfferView, UpcomingSnapshot } from '../src/server/view';
@@ -16,7 +17,9 @@ const ev = (tip: number[], allwyn: number[] | null, extra: Partial<EventView> = 
 const st = (at: number) => ({ lastSuccessAt: at, lastAttemptAt: at, failing: false, trackingSince: NOW - 86400 });
 const up = (events: EventView[], allwynAt = NOW - 300) => ({ at: NOW, books: { tipsport: st(NOW - 300), chance: st(NOW - 300), allwyn: st(allwynAt) }, events, stats: { events: 1, offers: 0, changes24h: 0, firstRecordAt: NOW } }) as UpcomingSnapshot;
 
-describe('higherAt', () => {
+describe('higherAt (with the Allwyn feed switched on)', () => {
+  beforeAll(() => { FEED_BOOKS.push('allwyn'); });
+  afterAll(() => { FEED_BOOKS.splice(FEED_BOOKS.indexOf('allwyn'), 1); });
   it('returns the outcome with the biggest gap and says who has what', () => {
     const [p] = higherAt('allwyn', up([ev([2000, 4000, 3000], [2050, 4000, 3300])]), NOW, cfg);
     expect(p!.outcome).toBe('2');
@@ -40,6 +43,21 @@ describe('higherAt', () => {
   it('offeredBy lists only matches this bookmaker prices now', () => {
     const a = ev([2000, 4000, 3000], [1900, 3900, 2900]);
     expect(offeredBy('allwyn', up([a, ev([2000, 4000, 3000], null)]), NOW, cfg)).toEqual([a]);
+  });
+});
+
+describe('Allwyn without a trusted feed', () => {
+  it('its stored prices are ignored everywhere we compare', () => {
+    expect(FEED_BOOKS).toEqual(['tipsport', 'chance']);
+    expect(higherAt('allwyn', up([ev([2000, 4000, 3000], [2200, 4000, 3000])]), NOW, cfg)).toEqual([]);
+  });
+  it('links to upcoming matches of its competitions, one competition after another', () => {
+    const p = [2000, 4000, 3000];
+    const l1 = ev(p, null), l2 = ev(p, null, { startAt: NOW + 90000 });
+    const nhl = ev(p, null, { comp: 'nhl', startAt: NOW + 99000 });
+    const other = ev(p, null, { comp: 'maxa-liga' }), started = ev(p, null, { startAt: NOW - 60 });
+    expect(linkOnlyMatches('allwyn', up([l2, l1, other, started, nhl]), NOW, cfg).map((e) => e.id)).toEqual([nhl.id, l1.id, l2.id]);
+    expect(linkOnlyMatches('tipsport', up([l1]), NOW, cfg)).toEqual([]);
   });
 });
 

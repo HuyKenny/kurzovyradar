@@ -1,7 +1,7 @@
 ---
 // "Kde má Allwyn vyšší kurz": matches where one named partner bookmaker has the highest price we recorded. A comparison of current
 // prices, not a tip; the block names the bookmaker openly and carries the ad notice. Renders nothing when there is no such match.
-import { BOOK, INDICATIVE_BOOKS, type FeedBook } from '../config/bookmakers';
+import { BOOK, type FeedBook } from '../config/bookmakers';
 import { higherAt, offeredBy } from '../lib/picks';
 import type { EventView, UpcomingSnapshot } from '../server/view';
 import type { Settings } from '../server/types';
@@ -24,7 +24,6 @@ const id = `h-${book}-vyssi`;
       </div>
       <a href={`/sazkove-kancelare/${book}/#zapasy`} class="font-bold inline-flex items-center gap-1 min-h-[44px]">Všechny zápasy {b.locative} ({total})<Icon name="arrow-right" size={16} /></a>
     </div>
-    {INDICATIVE_BOOKS.includes(book) && <p class="mt-0 mb-5 max-w-[70ch]"><strong>Kurzy {b.locative.replace(/^u /, '')} jsou zatím orientační.</strong> Na jeho webu se můžou lišit, rozhoduje kurz na tiketu.</p>}
     <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{list.map((p) => <BetCard p={p} up={up} now={now} cfg={cfg} back={back} go={book} place={place} />)}</div>
     <p class="mt-4 mb-2 text-[0.9rem] text-ink-2">Odkaz vede na hlavní stránku {b.locative.replace(/^u /, '')}, zápas si tam najdi podle názvu týmů. Před sázkou si kurz ověř, mohl se mezitím změnit.</p>
     <BonusNotice />

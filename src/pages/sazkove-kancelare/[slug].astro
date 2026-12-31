@@ -8,7 +8,9 @@ import BonusCard from '../../components/BonusCard.astro';
 import { bonusOf } from '../../config/bonuses';
 import { cacheHeader, cfg as getCfg, now as getNow, upcoming } from '../../lib/data';
 import { offeredBy } from '../../lib/picks';
-import { INDICATIVE_BOOKS, PARTIAL_BOOKS, isFeedBook } from '../../config/bookmakers';
+import { PARTIAL_BOOKS, isFeedBook, linkOnlyComps } from '../../config/bookmakers';
+import PartnerMatches from '../../components/PartnerMatches.astro';
+import { linkOnlyMatches } from '../../lib/picks';
 import Ticket from '../../components/Ticket.astro';
 import { REVIEW_ON_KRATKERECENZE } from '../../config/sister';
 // Server-rendered (not prerendered): the bonus box shows figures only while the check is recent, which depends on today's date.
@@ -22,7 +24,8 @@ const bonus = b.affiliate === 'approved' ? bonusOf(b.id) : undefined;
 Astro.response.headers.set('Cache-Control', cacheHeader()); // factual overview: no rating, no bonus figures, no partner link
 // A bookmaker we compare only in some competitions: list its matches, the reader would hardly come across them in the full offer.
 const partial = isFeedBook(b.id) && PARTIAL_BOOKS.includes(b.id) ? b.id : null;
-const up = partial ? await upcoming() : null;
+const linkOnly = b.affiliate === 'approved' && linkOnlyComps(b.id).length > 0;
+const up = partial || linkOnly ? await upcoming() : null;
 const t = getNow();
 const offered = partial && up ? offeredBy(partial, up, t, getCfg()) : [];
 const MAX_OFFERED = 24;
@@ -68,9 +71,14 @@ const faq = [
   {partial && up && (<>
     <h2 id="zapasy">Zápasy s kurzy {b.locative.replace(/^u /, '')}</h2>
     {offered.length
-      ? <><p>Teď máme {b.locative} aktuální kurzy na {offered.length} {offered.length === 1 ? 'zápas' : offered.length < 5 ? 'zápasy' : 'zápasů'}{offered.length > MAX_OFFERED ? `, tady je ${MAX_OFFERED} nejbližších` : ''}. Vedle nich vidíš kurzy ostatních sledovaných kanceláří, vyšší kurz je označený zeleně.{INDICATIVE_BOOKS.includes(partial) && <> <strong>Kurzy {b.locative.replace(/^u /, '')} jsou zatím orientační</strong>, na jeho webu se můžou lišit. Rozhoduje kurz na tiketu.</>}</p>
+      ? <><p>Teď máme {b.locative} aktuální kurzy na {offered.length} {offered.length === 1 ? 'zápas' : offered.length < 5 ? 'zápasy' : 'zápasů'}{offered.length > MAX_OFFERED ? `, tady je ${MAX_OFFERED} nejbližších` : ''}. Vedle nich vidíš kurzy ostatních sledovaných kanceláří, vyšší kurz je označený zeleně.</p>
         <div class="not-prose grid gap-5 lg:grid-cols-2">{offered.slice(0, MAX_OFFERED).map((ev) => <Ticket ev={ev} books={up.books} now={t} cfg={getCfg()} place={`${b.id}-zapasy`} />)}</div></>
       : <p>Teď nemáme {b.locative} žádný aktuální kurz na nadcházející zápas. Kontrolujeme je každých {getCfg().importIntervalMin} minut.</p>}
+  </>)}
+  {linkOnly && up && linkOnlyMatches(b.id, up, t, getCfg(), 1).length > 0 && (<>
+    <h2 id="zapasy">Zápasy, na které si můžeš vsadit i {b.locative}</h2>
+    <p>Nejbližší zápasy ze soutěží, které {b.name} nabízí. Kurzy jsou od kanceláří, které porovnáváme, kurz {b.locative.replace(/^u /, '')} si otevřeš u něj.</p>
+    <div class="not-prose"><PartnerMatches book={b.id} up={up} now={t} cfg={getCfg()} place={`${b.id}-zapasy`} limit={12} bare class="" /></div>
   </>)}
   <h2>{info ? 'Co kancelář uvádí o své nabídce' : 'Co nabízí'}</h2>
   <ul>{r.features.map((f) => <li>{f}</li>)}</ul>

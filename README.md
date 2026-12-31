@@ -29,7 +29,7 @@ Rychlá cesta pro opravy (CSS/JS/šablona/text): Actions → build → Run workf
 |---|---|---|---|
 | Tipsport | **ano** – partner API `partners.tipsport.cz` (OAuth client_credentials) | ano (`TIPSPORT_URL`) | ano |
 | Chance | **ano** – partner API `partners.chance.cz` (stejná platforma a stejná ID zápasů jako Tipsport) | ano (`CHANCE_URL`) | ano |
-| Allwyn | ne – kurzový XML feed zatím nemáme | ano (`ALLWYN_URL`, record.sazka.cz) | ano |
+| Allwyn | ne – import je hotový, ale máme jen testovací (UAT) klíč s jinými cenami; web jen odkazuje (`LINK_ONLY`) | ano (`ALLWYN_URL`, record.sazka.cz) | ano |
 | MerkurXtip | ne | ano (`MERKURXTIP_URL`, affilmaster, `data1=kurzovyradar`) | ano |
 | Fortuna | ne | ne | ne |
 | Betano | ne | ne | ne |

@@ -32,9 +32,10 @@ export const BOOKMAKERS: Bookmaker[] = [
     logo: { src: '/img/loga/tipsport.webp', w: 186, h: 64 }, site: 'https://www.tipsport.cz' },
   { id: 'chance', name: 'Chance', locative: 'u Chance', oddsFeed: 'active', affiliate: 'approved', review: 'published', color: '#007c4d',
     logo: { src: '/img/loga/chance.webp', w: 227, h: 64 }, site: 'https://www.chance.cz' },
-  // Allwyn: odds feed ON since 16. 12. 2026 (PARTIAL_BOOKS: it only joins events Tipsport/Chance already have, in the competitions of
-  // config/allwyn-map.ts). Started on the UAT key at Kenny's request; swap ALLWYN_ODDS_URL/ALLWYN_API_KEY for the production ones when issued.
-  { id: 'allwyn', name: 'Allwyn', alias: 'Sazkabet', locative: 'u Allwynu', oddsFeed: 'active', affiliate: 'approved', review: 'published', color: '#1d4757',
+  // Allwyn: odds feed OFF since 31. 12. 2026. We only have the UAT key and its prices differ from allwyn.cz (7 of 24 extraliga prices), so
+  // the site links to Allwyn without a price (LINK_ONLY below). With the production key: swap ALLWYN_ODDS_URL/ALLWYN_API_KEY, compare
+  // prices with allwyn.cz, set oddsFeed back to 'active' and update the copy that content.test.ts points at.
+  { id: 'allwyn', name: 'Allwyn', alias: 'Sazkabet', locative: 'u Allwynu', oddsFeed: 'none', affiliate: 'approved', review: 'published', color: '#1d4757',
     logo: { src: '/img/loga/allwyn.webp', w: 214, h: 64 }, site: 'https://www.allwyn.cz' },
   { id: 'merkurxtip', name: 'MerkurXtip', locative: 'u MerkurXtipu', oddsFeed: 'none', affiliate: 'approved', review: 'published', color: '#0b3b8f',
     logo: { src: '/img/loga/merkurxtip.webp', w: 128, h: 128 }, site: 'https://www.merkurxtip.cz' },
@@ -67,9 +68,13 @@ export const FEED_BOOKS: FeedBook[] = BOOKMAKERS.filter((b) => b.oddsFeed === 'a
  */
 export const PARTIAL_BOOKS: FeedBook[] = ['allwyn'];
 /**
- * Books whose feed is not the production one yet: prices may differ from the bookmaker's site. Checked 31. 12. 2026 on 8 extraliga
- * matches: 7 of 24 Allwyn prices differed (UAT key). Remove 'allwyn' once the production key is in use.
+ * Partners without an odds feed whose offer we still point to, by competition slug (well-known first: it is also the display order).
+ * The site says they take bets on these competitions, never a price. Ignored as soon as the book has an active feed.
  */
-export const INDICATIVE_BOOKS: FeedBook[] = ['allwyn'];
+export const LINK_ONLY: Partial<Record<BookId, string[]>> = {
+  allwyn: ['tipsport-extraliga', 'premier-league', 'nhl', 'liga-mistru', 'evropska-liga', 'konferencni-liga', 'bundesliga', 'finska-liiga', 'basketbal-euroliga'],
+};
+/** Competitions of a link-only partner; empty once we compare its odds. */
+export const linkOnlyComps = (b: BookId): string[] => (BOOK[b].oddsFeed === 'active' ? [] : LINK_ONLY[b] ?? []);
 export const isFeedBook = (s: string): s is FeedBook => (FEED_BOOKS as string[]).includes(s);
 export const PARTNERS = BOOKMAKERS.filter((b) => b.affiliate === 'approved');

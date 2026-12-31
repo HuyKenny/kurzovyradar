@@ -5,7 +5,7 @@ import OddsChart, { type Series } from '../../components/OddsChart.astro';
 import BookLogo from '../../components/BookLogo.astro';
 import FavButton from '../../components/FavButton.astro';
 import Art from '../../components/Art.astro';
-import { BOOK, FEED_BOOKS, type FeedBook } from '../../config/bookmakers';
+import { BOOK, FEED_BOOKS, type FeedBook, PARTNERS, linkOnlyComps } from '../../config/bookmakers';
 import { SPORTS, stubColor } from '../../config/competitions';
 import { E, upcoming, radar as getRadar, eventDetail, listable, cfg as getCfg, now as getNow, cacheHeader } from '../../lib/data';
 import { reasons, pricesFor, MIN_DIFF_PCT } from '../../lib/picks';
@@ -39,6 +39,8 @@ const books = up.books;
 const started = ev.startAt <= t;
 const v = ticketView(ev, books, t, cfg);
 const OUTS = outcomesFor(ev);
+/** Partners that offer this competition but whose odds we do not compare: a link, no price. */
+const linkOnly = PARTNERS.map((b) => b.id).filter((b) => linkOnlyComps(b).includes(ev.comp));
 const comparable = FEED_BOOKS.filter((b) => ev.books[b] && !ev.books[b]!.mismatch);
 const offer = (b: FeedBook, o: Outcome) => ev.books[b]?.outcomes[o];
 
@@ -218,6 +220,7 @@ Astro.response.headers.set('Cache-Control', q.has('zjisteni') || q.has('obdobi')
           {!started && comparable.some((b) => BOOK[b].affiliate === 'approved') && (
             <div class="flex flex-wrap gap-2 mt-5">
               {comparable.filter((b) => BOOK[b].affiliate === 'approved').map((b) => <a class="btn btn--ghost" href={`/go/${b}/?e=${ev.id}&p=detail`} rel="sponsored nofollow"><BookLogo id={b} h={20} />Vsadit {BOOK[b].locative}</a>)}
+              {linkOnly.map((b) => <a class="btn btn--ghost" href={`/go/${b}/?e=${ev.id}&p=detail`} rel="sponsored nofollow"><BookLogo id={b} h={20} />Zobrazit kurz {BOOK[b].locative}</a>)}
             </div>
           )}
         </div>
