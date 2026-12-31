@@ -53,7 +53,7 @@ Volbu „přijmout každou změnu“ si radši vypni. Jinak podáš sázku na ku
 
 ## Na co se dá sázet
 
-Kromě vítěze zápasu bývají v live nabídce další góly, počet gólů, příští gól, výsledek poločasu nebo třetiny, v tenise vítěz setu či gemu. Dva pojmy si hlídej:
+Kromě vítěze zápasu bývají v live nabídce další góly, počet gólů, příští gól, výsledek poločasu nebo třetiny, v [tenise](/pruvodce/pravidla-tenisu/) vítěz setu či gemu. Dva pojmy si hlídej:
 
 - **Výsledek zápasu:** rozhoduje konečné skóre v [základní hrací době](/pruvodce/zakladni-hraci-doba-vs-prodlouzeni/).
 - **Zbytek zápasu:** skóre se pro sázku vynuluje. Když vsadíš za stavu 2:0 na výhru hostů ve zbytku zápasu a zápas skončí 2:1, sázka vyhrává.

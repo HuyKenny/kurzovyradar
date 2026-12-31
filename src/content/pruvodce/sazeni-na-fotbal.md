@@ -36,7 +36,7 @@ Sázíš na vítěze a při remíze se vklad vrací. Kurz je nižší než u 1X2
 
 ## Na co si dát pozor
 
-- **Pohárové zápasy.** Po 90 minutách může následovat prodloužení a penalty. Sázka 1X2 se i tam vyhodnocuje po 90 minutách.
+- **Pohárové zápasy.** Třeba v play-off [Ligy mistrů](/pruvodce/liga-mistru-2026-27/) může po 90 minutách následovat prodloužení a penalty. Sázka 1X2 se i tam vyhodnocuje po 90 minutách.
 - **Porovnávání kurzů.** Porovnávej jen úplně stejnou sázku. Postup popisuje [Jak porovnávat kurzy](/pruvodce/porovnavani-stejnych-sazek/).
 - **Kurz není předpověď.** Kurz je cena sázky, ne vyjádření šance, že výsledek nastane. V kurzu je i [marže kanceláře](/pojem/marze/).
 

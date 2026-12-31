@@ -53,6 +53,8 @@ const GUIDES = {
   'zdaneni-vyher-ze-sazek': [7821688, 'Daňové formuláře s kalkulačkou a lupou'],
   'ofsajd': [37546697, 'Asistentka rozhodčího s praporkem u postranní čáry'],
   'sipky-pravidla': [2423222, 'Hráč v čepici míří šipkou na terč na cihlové zdi'],
+  'liga-mistru-2026-27': [3991976, 'Osvětlené hřiště a plné tribuny fotbalového stadionu při večerním zápase'],
+  'pravidla-tenisu': [36765778, 'Tenista v bílé čepici nadhazuje míč při podání'],
 };
 
 const api = (path) => fetch(`https://api.pexels.com/v1${path}`, { headers: { Authorization: KEY } }).then((r) => {

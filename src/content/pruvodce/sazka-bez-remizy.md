@@ -49,6 +49,6 @@ Hodí se, když si myslíš, že tým nebude prohrávat, ale na jeho výhru si n
 
 - **Doba zápasu.** Remíza se počítá v základní hrací době, pokud pravidla neříkají jinak. Viz [základní hrací doba a prodloužení](/pruvodce/zakladni-hraci-doba-vs-prodlouzeni/).
 - **Porovnání kurzů.** Kurz bez remízy porovnávej jen s kurzem bez remízy. Obecné zásady: [jak porovnávat kurzy](/pruvodce/porovnavani-stejnych-sazek/).
-- **Dvouvýsledkové zápasy.** U tenisu nebo basketbalu remíza téměř nenastává, proto je tam „vítěz zápasu“ samostatný trh.
+- **Dvouvýsledkové zápasy.** U [tenisu](/pruvodce/pravidla-tenisu/) nebo basketbalu remíza téměř nenastává, proto je tam „vítěz zápasu“ samostatný trh.
 
 KurzovýRadar u každého zápasu porovnává výsledek mezi [Tipsportem a Chance](/kurzy/). Sázení je placená zábava. [Odpovědné hraní](/odpovedne-hrani/).

@@ -70,7 +70,7 @@ Na čáru se nesmí šlapat, naklonit se přes ni můžeš.
 - **Set** se skládá z legů. Na mistrovství světa ho získá ten, kdo jako první vyhraje tři.
 - **Zápas** se hraje buď jen na legy, nebo na sety. Záleží na turnaji.
 
-V každém dalším legu začíná druhý hráč. Vyhrát leg, který začínal soupeř, se jmenuje break, podobně jako v tenise.
+V každém dalším legu začíná druhý hráč. Vyhrát leg, který začínal soupeř, se jmenuje break, podobně jako [v tenise](/pruvodce/pravidla-tenisu/).
 
 ## Další hry, které zvládnou začátečníci
 
