@@ -66,5 +66,10 @@ export const FEED_BOOKS: FeedBook[] = BOOKMAKERS.filter((b) => b.oddsFeed === 'a
  * a second card for the same match under another name. Counted per run as `unpaired`.
  */
 export const PARTIAL_BOOKS: FeedBook[] = ['allwyn'];
+/**
+ * Books whose feed is not the production one yet: prices may differ from the bookmaker's site. Checked 31. 12. 2026 on 8 extraliga
+ * matches: 7 of 24 Allwyn prices differed (UAT key). Remove 'allwyn' once the production key is in use.
+ */
+export const INDICATIVE_BOOKS: FeedBook[] = ['allwyn'];
 export const isFeedBook = (s: string): s is FeedBook => (FEED_BOOKS as string[]).includes(s);
 export const PARTNERS = BOOKMAKERS.filter((b) => b.affiliate === 'approved');
