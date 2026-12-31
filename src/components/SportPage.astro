@@ -7,6 +7,7 @@ import Photo from './Photo.astro';
 import Art from './Art.astro';
 import Icon from './Icon.astro';
 import PicksStrip from './PicksStrip.astro';
+import BookHigher from './BookHigher.astro';
 import { SPORTS, type Sport } from '../config/competitions';
 import { competitionsIn } from '../lib/catalog';
 import { picks as pickList } from '../lib/picks';
@@ -63,6 +64,7 @@ Astro.response.headers.set('Cache-Control', cacheHeader());
       </nav>
     )}
     <PicksStrip picks={chosen} now={t} back={S.path} scope={`u sportu ${S.name.toLowerCase()}`} />
+    {page === 1 && <BookHigher book="allwyn" up={up} now={t} cfg={cfg} place={`allwyn-${sport}`} back={S.path} filter={(e) => e.sport === sport} />}
     <p class="mt-8 mb-4 hand text-[1.3rem]" role="status">{line}</p>
     <div>
       {events.length ? <EventList events={shown} books={up.books} now={t} cfg={cfg} place={sport} />

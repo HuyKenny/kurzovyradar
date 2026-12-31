@@ -6,7 +6,10 @@ import { BOOK } from '../../config/bookmakers';
 import { REVIEWS, SECTION_TITLES, type SectionKey } from '../../config/reviews';
 import BonusCard from '../../components/BonusCard.astro';
 import { bonusOf } from '../../config/bonuses';
-import { cacheHeader, cfg as getCfg } from '../../lib/data';
+import { cacheHeader, cfg as getCfg, now as getNow, upcoming } from '../../lib/data';
+import { offeredBy } from '../../lib/picks';
+import { PARTIAL_BOOKS, isFeedBook } from '../../config/bookmakers';
+import Ticket from '../../components/Ticket.astro';
 import { REVIEW_ON_KRATKERECENZE } from '../../config/sister';
 // Server-rendered (not prerendered): the bonus box shows figures only while the check is recent, which depends on today's date.
 // Sazkabet is Allwyn's betting brand, not a bookmaker of its own: its old URL moves to Allwyn for good.
@@ -17,6 +20,12 @@ const b = BOOK[r.id];
 const info = b.review === 'info';
 const bonus = b.affiliate === 'approved' ? bonusOf(b.id) : undefined;
 Astro.response.headers.set('Cache-Control', cacheHeader()); // factual overview: no rating, no bonus figures, no partner link
+// A bookmaker we compare only in some competitions: list its matches, the reader would hardly come across them in the full offer.
+const partial = isFeedBook(b.id) && PARTIAL_BOOKS.includes(b.id) ? b.id : null;
+const up = partial ? await upcoming() : null;
+const t = getNow();
+const offered = partial && up ? offeredBy(partial, up, t, getCfg()) : [];
+const MAX_OFFERED = 24;
 const checked = new Date(r.checked);
 const sections = (Object.keys(SECTION_TITLES) as SectionKey[]).filter((k) => r.more?.[k]?.length);
 const stripLabel = (s: string) => s.replace(/[.!?]+$/, '');
@@ -27,7 +36,7 @@ const faq = [
   ...faqOf('aplikace', `Má ${b.name} mobilní aplikaci?`),
   ...faqOf('platby', `Jak se u ${b.name} vkládá a vybírá?`),
   { q: `Je ${b.name} legální v ČR?`, a: `${r.operator} (IČ ${r.ico}) je podle seznamu Ministerstva financí ČR držitelem povolení. Seznam je uvedený ve zdrojích níže.` },
-  ...(b.oddsFeed === 'active' ? [{ q: `Porovnává KurzovýRadar kurzy ${b.name}?`, a: `Ano, kurzy kontrolujeme každých ${getCfg().importIntervalMin} minut a ukazujeme je u každého zápasu vedle ostatních kanceláří.` }] : [{ q: `Porovnává KurzovýRadar kurzy ${b.name}?`, a: 'Zatím ne, kurzy této kanceláře nemáme připojené, takže je ve srovnání nebudeš hledat.' }]),
+  ...(b.oddsFeed === 'active' ? [{ q: `Porovnává KurzovýRadar kurzy ${b.name}?`, a: `Ano, kurzy kontrolujeme každých ${getCfg().importIntervalMin} minut a ukazujeme je ${PARTIAL_BOOKS.includes(b.id as never) ? 'u zápasů z vybraných soutěží' : 'u každého zápasu'} vedle ostatních kanceláří.` }] : [{ q: `Porovnává KurzovýRadar kurzy ${b.name}?`, a: 'Zatím ne, kurzy této kanceláře nemáme připojené, takže je ve srovnání nebudeš hledat.' }]),
 ];
 ---
 <Article art="kancelar" title={info ? `${b.name}: přehled sázkové kanceláře` : `${b.alias ? `${b.name} (${b.alias})` : b.name}: recenze sázkové kanceláře`} metaTitle={info ? `${b.name} – přehled, provozovatel a licence | KurzovýRadar` : `${b.alias ? `${b.name} (${b.alias})` : b.name} – recenze, licence a kurzy | KurzovýRadar`}
@@ -56,6 +65,13 @@ const faq = [
   </table>
   <h2>Na KurzovémRadaru</h2>
   <p>{r.onSite} {b.oddsFeed === 'active' && <a href="/kurzy/">Srovnání kurzů</a>}</p>
+  {partial && up && (<>
+    <h2 id="zapasy">Zápasy s kurzy {b.locative.replace(/^u /, '')}</h2>
+    {offered.length
+      ? <><p>Teď máme {b.locative} aktuální kurzy na {offered.length} {offered.length === 1 ? 'zápas' : offered.length < 5 ? 'zápasy' : 'zápasů'}{offered.length > MAX_OFFERED ? `, tady je ${MAX_OFFERED} nejbližších` : ''}. Vedle nich vidíš kurzy ostatních sledovaných kanceláří, vyšší kurz je označený zeleně.</p>
+        <div class="not-prose grid gap-5 lg:grid-cols-2">{offered.slice(0, MAX_OFFERED).map((ev) => <Ticket ev={ev} books={up.books} now={t} cfg={getCfg()} place={`${b.id}-zapasy`} />)}</div></>
+      : <p>Teď nemáme {b.locative} žádný aktuální kurz na nadcházející zápas. Kontrolujeme je každých {getCfg().importIntervalMin} minut.</p>}
+  </>)}
   <h2>{info ? 'Co kancelář uvádí o své nabídce' : 'Co nabízí'}</h2>
   <ul>{r.features.map((f) => <li>{f}</li>)}</ul>
   {sections.map((k) => (<>

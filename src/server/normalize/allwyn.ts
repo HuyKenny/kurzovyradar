@@ -65,7 +65,7 @@ export function toSourceAllwyn(raw: AllwynEvent): SourceMatch | null {
     srcId: String(raw.id),
     sport: comp.sport,
     competition: comp.slug,
-    competitionName: COMP_NAME.get(comp.slug) ?? comp.slug,
+    competitionName: COMP_NAME.get(comp.slug) ?? comp.name ?? comp.slug,
     srcCompetition: path,
     srcSportId: '',
     srcCompId: raw.competitionDrilldownTagId != null ? String(raw.competitionDrilldownTagId) : '',

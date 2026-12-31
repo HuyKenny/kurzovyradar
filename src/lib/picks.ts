@@ -12,6 +12,7 @@
  * prediction model could later add its own reason type ('model'); none exists today.
  */
 import { BOOK, FEED_BOOKS, type FeedBook } from '../config/bookmakers';
+import { COMPETITIONS } from '../config/competitions';
 import { atBooks, outcomesFor } from './ticket';
 import { isCurrent } from '../server/store/derive';
 import type { Outcome, Settings } from '../server/types';
@@ -43,6 +44,8 @@ export interface Reason {
   size: number;
 }
 export interface Pick { ev: EventView; outcome: Outcome; reason: Reason; all: Reason[] }
+
+const TOP_COMPS = new Set(COMPETITIONS.filter((c) => c.top).map((c) => c.slug));
 
 const key = (id: number, o: Outcome) => `${id}|${o}`;
 
@@ -163,4 +166,43 @@ export function pricesFor(ev: EventView, o: Outcome, up: UpcomingSnapshot, now: 
   return FEED_BOOKS.filter((b) => isCurrent(ev, b, o, up.books, now, cfg))
     .map((b) => ({ book: b, odds: ev.books[b]!.outcomes[o]!.odds, checkedAt: up.books[b]?.lastSuccessAt ?? 0 }))
     .sort((a, b) => b.odds - a.odds);
+}
+
+/** A gap above this is more likely a feed error than an offer worth showing, so the block below leaves it out. */
+export const MAX_GAP_PCT = 50;
+
+/**
+ * Matches where `book` alone has the highest current price for some outcome, one outcome per match (its biggest gap over the best other
+ * book). Used by the block about one named bookmaker (components/BookHigher.astro), which says so openly; `picks()` above stays neutral.
+ * Order: well-known competitions first, then the size of the gap, then kick-off.
+ */
+export function higherAt(book: FeedBook, up: UpcomingSnapshot, now: number, cfg: Settings, limit = 3, filter?: (ev: EventView) => boolean): Pick[] {
+  const found: Pick[] = [];
+  for (const ev of up.events) {
+    if (ev.startAt <= now || (filter && !filter(ev))) continue;
+    let best: Pick | null = null;
+    for (const o of outcomesFor(ev)) {
+      const prices = pricesFor(ev, o, up, now, cfg);
+      const own = prices.find((p) => p.book === book);
+      const others = prices.filter((p) => p.book !== book);
+      if (!own || !others.length) continue;
+      const top = others[0]!.odds;
+      const size = (own.odds / top - 1) * 100;
+      if (size < MIN_DIFF_PCT || size > MAX_GAP_PCT || (best && size <= best.reason.size)) continue;
+      const rivals = others.filter((p) => p.odds === top).map((p) => p.book);
+      const reason: Reason = {
+        type: 'higher-elsewhere', finding: 'rozdil', label: `Vyšší kurz ${BOOK[book].locative}`, size,
+        text: `Na ${betTarget(ev.sport, o, ev.home, ev.away)} nabízí ${BOOK[book].name} ${fmt(own.odds)}. Nejvíc jinde je ${fmt(top)} (${atBooks(rivals)}), rozdíl je ${pct(size, false)}.`,
+      };
+      best = { ev, outcome: o, reason, all: [reason] };
+    }
+    if (best) found.push(best);
+  }
+  const known = (p: Pick) => (TOP_COMPS.has(p.ev.comp) ? 0 : 1);
+  return found.sort((a, b) => known(a) - known(b) || b.reason.size - a.reason.size || a.ev.startAt - b.ev.startAt).slice(0, limit);
+}
+
+/** Matches with a current price at `book`, soonest first. */
+export function offeredBy(book: FeedBook, up: UpcomingSnapshot, now: number, cfg: Settings): EventView[] {
+  return up.events.filter((ev) => ev.startAt > now && outcomesFor(ev).some((o) => isCurrent(ev, book, o, up.books, now, cfg)));
 }

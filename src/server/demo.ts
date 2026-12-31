@@ -56,7 +56,7 @@ export async function seedDemo(env: Env, db: Db = env.DB as unknown as Db, now =
     events.push({ id: String(910000 + i), comp: { slug: o.slug, name: o.name, sport: o.sport }, market: o.market, outs: two ? ['1', '2'] : ['1', 'x', '2'], h: o.h, a: o.a,
       start: base + (3 + i * 4) * 3600, p: two ? [1.4 + r() * 1.5, 1.6 + r() * 1.8] : [1.5 + r() * 1.5, 9 + r() * 4, 1.8 + r() * 2] });
   });
-  // 30 hourly snapshots: each price wanders a little; Chance occasionally differs from Tipsport.
+  // 30 hourly snapshots: each price wanders a little; Chance occasionally differs from Tipsport, Allwyn prices every third match and pays more on the home win.
   const steps = 30;
   const walk = events.map((e) => e.p.map((p) => [p] as number[]));
   for (let s = 1; s < steps; s++) for (const w of walk) for (const series of w) {
@@ -65,17 +65,17 @@ export async function seedDemo(env: Env, db: Db = env.DB as unknown as Db, now =
   }
   for (let s = 0; s < steps; s++) {
     const at = now - (steps - 1 - s) * 3600;
-    for (const book of ['tipsport', 'chance'] as FeedBook[]) {
-      const matches: SourceMatch[] = events.filter((e) => e.start > at).map((e, i) => {
+    for (const book of ['tipsport', 'chance', 'allwyn'] as FeedBook[]) {
+      const matches: SourceMatch[] = events.filter((e) => e.start > at && (book !== 'allwyn' || events.indexOf(e) % 3 === 0)).map((e, i) => {
         const w = walk[events.indexOf(e)]!;
-        const tweak = book === 'chance' && i % 7 === 0 ? 1.03 : 1;
+        const tweak = (k: number) => (book === 'chance' && i % 7 === 0 ? 1.03 : book === 'allwyn' ? (k === 0 ? 1.05 : 0.97) : 1);
         return {
           book, srcId: e.id, sport: e.comp.sport, competition: e.comp.slug, competitionName: e.comp.name, srcCompetition: e.comp.name, home: e.h, away: e.a, startAt: e.start,
           path: '', market: e.market, marketName: e.market === '12' ? 'Vítěz zápasu' : 'Výsledek zápasu',
-          outcomes: e.outs.map((o, k) => ({ outcome: o, odds: Math.round(w[k]![s]! * tweak * 100) * 10, enabled: true })),
+          outcomes: e.outs.map((o, k) => ({ outcome: o, odds: Math.round(w[k]![s]! * tweak(k) * 100) * 10, enabled: true })),
         };
       });
-      await storeBook(db, { book, fetchedAt: at + (book === 'chance' ? 5 : 0), matches, rawCount: matches.length }, cfg, at);
+      await storeBook(db, { book, fetchedAt: at + (book === 'chance' ? 5 : book === 'allwyn' ? 8 : 0), matches, rawCount: matches.length }, cfg, at);
     }
   }
   return derive(db, cfg, now).then((d) => ({ demo: true, events: d.events }));

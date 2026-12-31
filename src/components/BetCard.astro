@@ -1,7 +1,7 @@
 ---
 // One concrete bet picked by the radar: what has to happen, when it is settled, why it was picked (a recorded fact),
 // the current prices with check times, what it means in money (conditional), and two actions.
-import { BOOK } from '../config/bookmakers';
+import { BOOK, type BookId } from '../config/bookmakers';
 import { stubColor } from '../config/competitions';
 import { kickoff, odds as fmt, atTime } from '../lib/format';
 import { outcomeLabel, outcomeSentence, settlement, payoutSentence } from '../lib/market';
@@ -13,8 +13,8 @@ import BookLogo from './BookLogo.astro';
 import Icon from './Icon.astro';
 import Art from './Art.astro';
 
-interface Props { p: Pick; up: UpcomingSnapshot; now: number; cfg: Settings; back?: string }
-const { p, up, now, cfg, back = '/' } = Astro.props;
+interface Props { p: Pick; up: UpcomingSnapshot; now: number; cfg: Settings; back?: string; /** Adds a direct partner link to this bookmaker, tracked under `place`. */ go?: BookId; place?: string }
+const { p, up, now, cfg, back = '/', go, place = 'karta' } = Astro.props;
 const { ev, outcome, reason } = p;
 const prices = pricesFor(ev, outcome, up, now, cfg);
 const best = prices[0];
@@ -61,6 +61,7 @@ const follow = JSON.stringify({ id: ev.id, outcome, url: ev.url, home: ev.home, 
     )}
     <div class="mt-auto flex flex-wrap gap-2 pt-1">
       <a href={href} class="btn btn--sm">Prohlédnout sázku<Icon name="arrow-right" size={16} /></a>
+      {go && <a href={`/go/${go}/?e=${ev.id}&p=${place}`} rel="sponsored nofollow" class="btn btn--ghost btn--sm">Přejít na {BOOK[go].name}<Icon name="external-link" size={16} /></a>}
       <button type="button" hidden class="btn btn--ghost btn--sm follow-bet" data-follow-bet={follow} aria-pressed="false"><Icon name="star" size={16} /><span data-follow-label>Sledovat změny</span></button>
     </div>
   </div>

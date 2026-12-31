@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import EventList from '../../components/EventList.astro';
 import FreshNote from '../../components/FreshNote.astro';
 import PicksStrip from '../../components/PicksStrip.astro';
+import BookHigher from '../../components/BookHigher.astro';
 import { picks as pickList } from '../../lib/picks';
 import { upcoming, radar, listable, cfg as getCfg, now as getNow, cacheHeader } from '../../lib/data';
 import { inDays } from '../../lib/days';
@@ -38,6 +39,7 @@ Astro.response.headers.set('Cache-Control', cacheHeader());
     {events.length
       ? <><EventList events={shown} books={up.books} now={t} cfg={cfg} place="dnes" />{shown.length < events.length && <p class="mt-8"><a class="btn btn--ghost" href={`/dnes/?strana=${page + 1}`}>Ukázat další zápasy</a></p>}</>
       : <div class="card p-6 max-w-[640px]"><p class="m-0 text-lg font-bold">Dnes už nemáme žádný zápas, který nezačal.</p><p class="mt-2 mb-0">{tomorrow ? `Na zítřek máme ${tomorrow} zápasů.` : 'Další zápasy najdeš v přehledu.'} <a href="/kurzy/?den=zitra">Zápasy zítra</a> · <a href="/kurzy/">Všechny kurzy</a></p></div>}
+    {page === 1 && <BookHigher book="allwyn" up={up} now={t} cfg={cfg} place="allwyn-dnes" back="/dnes/" class="mt-14" />}
     <p class="mt-8 text-ink-2">Jiný den nebo soutěž: <a href="/kurzy/">filtry v přehledu kurzů</a>. Jak číst kurzy: <a href="/pruvodce/kurzy-pro-zacatecniky/">Kurzy pro začátečníky</a>.</p>
   </div>
 </Base>

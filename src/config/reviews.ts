@@ -193,7 +193,7 @@ export const REVIEWS: Review[] = [
     operator: 'Allwyn Česko a.s.', ico: '26493993', seat: 'Evropská 866/69, Praha 6 – Vokovice',
     licence: 'Kurzové sázky na internetu (allwyn.cz), povolení Ministerstva financí ČR; dále loterie a další hry',
     web: 'allwyn.cz',
-    inShort: ['Dřív Sazka. Loterie i kurzové sázky na jednom webu, česká licence.', 'Je to náš partner, ale jeho kurzy zatím nesledujeme.', 'Kurzy si u něj proto porovnej sám přímo na allwyn.cz.'],
+    inShort: ['Dřív Sazka. Loterie i kurzové sázky na jednom webu, česká licence.', 'Je to náš partner a jeho kurzy sledujeme u vybraných soutěží.', 'Ostatní kurzy si u něj porovnej sám přímo na allwyn.cz.'],
     summary: 'Provozovatel loterií známý dříve pod jménem Sazka. Na webu allwyn.cz nabízí v sekci Sporty i kurzové sázky.',
     facts: [
       { label: 'Dříve', value: 'Sazka (přejmenování na Allwyn oznámeno v roce 2025)' },
@@ -208,9 +208,9 @@ export const REVIEWS: Review[] = [
       'Jeden web pro loterie i kurzové sázky',
     ],
     limits: [
-      'Kurzy Allwynu zatím nesledujeme, takže je na KurzovémRadaru neporovnáš',
+      'Kurzy Allwynu sledujeme jen u vybraných soutěží, zbytek jeho nabídky na KurzovémRadaru neporovnáš',
     ],
-    onSite: 'Allwyn je náš partner, jeho kurzy ale zatím nemáme připojené. Ve srovnání a v radaru proto chybí.',
+    onSite: 'Allwyn je náš partner. Jeho kurzy porovnáváme zatím jen u vybraných soutěží, hlavně v hokeji, fotbale, basketbalu a házené, a jen u zápasů, které máme i od Tipsportu a Chance.',
     unverified: ["Hodiny chatu a telefonní linky (na stránkách podpory nejsou uvedené)", "Jestli jdou kurzové sázky uzavírat na prodejních místech (herní plán popisuje internetovou hru, hotovost je doložená jen u vkladů a výběrů)", "Jak dlouho trvá ověření totožnosti"],
     more: {
       registrace: [

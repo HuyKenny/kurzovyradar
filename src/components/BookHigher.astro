@@ -1,0 +1,31 @@
+---
+// "Kde má Allwyn vyšší kurz": matches where one named partner bookmaker has the highest price we recorded. A comparison of current
+// prices, not a tip; the block names the bookmaker openly and carries the ad notice. Renders nothing when there is no such match.
+import { BOOK, type FeedBook } from '../config/bookmakers';
+import { higherAt, offeredBy } from '../lib/picks';
+import type { EventView, UpcomingSnapshot } from '../server/view';
+import type { Settings } from '../server/types';
+import BetCard from './BetCard.astro';
+import BonusNotice from './BonusNotice.astro';
+import Icon from './Icon.astro';
+interface Props { book: FeedBook; up: UpcomingSnapshot; now: number; cfg: Settings; place: string; back: string; limit?: number; filter?: (ev: EventView) => boolean; class?: string }
+const { book, up, now, cfg, place, back, limit = 3, filter, class: cls = 'mt-10' } = Astro.props;
+const b = BOOK[book];
+const list = higherAt(book, up, now, cfg, limit, filter);
+const total = list.length ? offeredBy(book, up, now, cfg).length : 0;
+const id = `h-${book}-vyssi`;
+---
+{list.length > 0 && (
+  <section class={cls} aria-labelledby={id} data-book-higher={book}>
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
+      <div class="max-w-[70ch]">
+        <h2 id={id} class="m-0">Kde má {b.name} vyšší kurz</h2>
+        <p class="mt-2 mb-0 text-ink-2">Zápasy na nejbližší dny, u kterých {b.name} při poslední kontrole vyplácel na stejnou sázku víc než ostatní sledované kanceláře. Je to srovnání kurzů, ne tip.</p>
+      </div>
+      <a href={`/sazkove-kancelare/${book}/#zapasy`} class="font-bold inline-flex items-center gap-1 min-h-[44px]">Všechny zápasy {b.locative} ({total})<Icon name="arrow-right" size={16} /></a>
+    </div>
+    <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{list.map((p) => <BetCard p={p} up={up} now={now} cfg={cfg} back={back} go={book} place={place} />)}</div>
+    <p class="mt-4 mb-2 text-[0.9rem] text-ink-2">Odkaz vede na hlavní stránku {b.locative.replace(/^u /, '')}, zápas si tam najdi podle názvu týmů. Před sázkou si kurz ověř, mohl se mezitím změnit.</p>
+    <BonusNotice />
+  </section>
+)}
