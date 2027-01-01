@@ -1,10 +1,10 @@
 /**
  * Operators with a licence for betting ("kursová sázka", § 3 odst. 2 písm. b zákona 186/2016 Sb.), copied from the Ministry of Finance list
- * "Seznam provozovatelů hazardních her dle ZHH – ke dni 1. 10. 2026". Only what the list states: operator, IČ, seat, web, and the date the
+ * "Seznam provozovatelů hazardních her dle ZHH – ke dni 1. 12. 2026". Only what the list states: operator, IČ, seat, web, and the date the
  * licence for that form (land-based = na pobočkách, internet) came into force ("PM" = právní moc). Re-check against the list when it changes.
  */
-export const MF_LIST_DATE = '2026-10-01';
-export const MF_LIST_URL = 'https://mf.gov.cz/assets/attachments/2026-10-01_Prehled-provozovatelu-ZHH.xlsx';
+export const MF_LIST_DATE = '2026-12-01';
+export const MF_LIST_URL = 'https://mf.gov.cz/assets/attachments/2026-12-01_Prehled-provozovatelu-ZHH.xlsx';
 export const MF_PAGE_URL = 'https://mf.gov.cz/cs/kontrola-a-regulace/hazardni-hry/prehledy-a-statistiky/prehledy-legalnich-provozovatelu-whiteli';
 
 export interface BettingOperator {
@@ -39,5 +39,5 @@ export const NOT_IN_LIST: { brand: string; note: string; page?: string }[] = [
   { brand: 'Betor (betor.cz)', note: 'V seznamu je provozovatel TRELANGEN a.s. jen s internetovou technickou hrou, kurzové sázky tam uvedené nejsou.', page: '/sazkove-kancelare/betor/' },
   { brand: 'Bonver (bonvercasino.cz)', note: 'V seznamu je BONVER WIN, a.s. s technickou a živou hrou, kurzové sázky tam uvedené nejsou.' },
   { brand: 'LuckyBet (luckybet.cz)', note: 'V seznamu je onebet a.s. s loteriemi, technickou a živou hrou, kurzové sázky tam uvedené nejsou.' },
-  { brand: 'bet365', note: 'V seznamu k 1. 10. 2026 nefiguruje žádný provozovatel s touto značkou.', page: '/sazkove-kancelare/bet365/' },
+  { brand: 'bet365', note: 'V seznamu k 1. 12. 2026 nefiguruje žádný provozovatel s touto značkou.', page: '/sazkove-kancelare/bet365/' },
 ];

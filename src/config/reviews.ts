@@ -2,8 +2,8 @@
  * Bookmaker reviews: verified facts only, each with its source. No ratings, stars, bonuses or invented experience.
  * 'info' entries (no partner link) were fact-checked against the operator's own site and the MF list; the working
  * files with quotes are in reports/spinydnes-casina-fakta-2026-10/ (Fortuna, KingsBet, SYNOTtip, fBET).
- * Licences: Ministry of Finance list of legal operators under act 186/2016 Sb. (state 1. 10. 2026),
- * https://mf.gov.cz/assets/attachments/2026-10-01_Prehled-provozovatelu-ZHH.xlsx — columns "Kursová sázka" (land / internet).
+ * Licences: Ministry of Finance list of legal operators under act 186/2016 Sb. (state 1. 12. 2026),
+ * https://mf.gov.cz/assets/attachments/2026-12-01_Prehled-provozovatelu-ZHH.xlsx — columns "Kursová sázka" (land / internet).
  */
 import type { BookId } from './bookmakers';
 
@@ -45,7 +45,7 @@ export interface Review {
   sources: Source[];
 }
 
-const MF: Source = { label: 'Ministerstvo financí ČR – seznam legálních provozovatelů hazardních her (ke dni 1. 10. 2026)', url: 'https://mf.gov.cz/cs/kontrola-a-regulace/hazardni-hry/prehledy-a-statistiky/prehledy-legalnich-provozovatelu-whiteli' };
+const MF: Source = { label: 'Ministerstvo financí ČR – seznam legálních provozovatelů hazardních her (ke dni 1. 12. 2026)', url: 'https://mf.gov.cz/cs/kontrola-a-regulace/hazardni-hry/prehledy-a-statistiky/prehledy-legalnich-provozovatelu-whiteli' };
 
 export const REVIEWS: Review[] = [
   {
@@ -292,7 +292,7 @@ export const REVIEWS: Review[] = [
         { text: "Sportovní sázky: fotbal, basketbal, tenis, hokej a další; sekce Sázení má odkazy na fotbal, basketbal, hokej, tenis. Web uvádí i speciály, navýšené kurzy, BetBuildery a sportovní streamy.", url: "https://www.merkurxtip.cz/sazeni" },
         { text: "Druhy sázek podle herního plánu: sólo a AKO, sdružené sázky (MultipleBet/systémové kombinace), LIVE (živé) sázky; minimální sázka na tiket 10 Kč; max. výhra na tiket 5 000 000 Kč.", url: "https://www.merkurxtip.cz/media/2024-04/priloha-1313125853-1-hp-merkur-xtip-kursova-sazka.pdf" },
         { text: "Cash Out je u předzápasových i live tiketů; nelze ho využít, pokud je událost na tiketu již vyhodnocena jako proherní. Tiket s uplatněným Free Betem Cash Out nemá.", url: "https://www.merkurxtip.cz/media/2023-06/cashout.pdf" },
-        { text: "Kamenná síť: web uvádí, že platformu přináší parta provozující síť heren Merkur Casino od roku 1992. V seznamu MF (1. 10. 2026) má MerkurXtip a.s. jen internetové kurzové sázky, internetové technické hry a živé hry, žádné kamenné; síť sázkových poboček tedy není doložena.", url: "https://www.merkurxtip.cz/o-nas" },
+        { text: "Kamenná síť: web uvádí, že platformu přináší parta provozující síť heren Merkur Casino od roku 1992. V seznamu MF (1. 12. 2026) má MerkurXtip a.s. jen internetové kurzové sázky, internetové technické hry a živé hry, žádné kamenné; síť sázkových poboček tedy není doložena.", url: "https://www.merkurxtip.cz/o-nas" },
         { text: "Casino existuje (500+ her, live casino s Evolution).", url: "https://www.merkurxtip.cz/o-nas" },
       ],
       platby: [
@@ -366,7 +366,7 @@ export const REVIEWS: Review[] = [
   {
     id: 'betano', checked: '2026-10-24',
     operator: 'KAIZEN GAMING CZ LIMITED', ico: '685782826', seat: 'Quantum House, 75 Abate Rigord Street, Ta’Xbiex, Malta',
-    licence: 'Podle seznamu Ministerstva financí ČR (1. 10. 2026): kursové sázky na internetu (betano.cz) od 8. 3. 2022, technické hry od 3. 3. 2022 a živé hry od 22. 10. 2024, vše jen na internetu',
+    licence: 'Podle seznamu Ministerstva financí ČR (1. 12. 2026): kursové sázky na internetu (betano.cz) od 8. 3. 2022, technické hry od 3. 3. 2022 a živé hry od 22. 10. 2024, vše jen na internetu',
     web: 'betano.cz',
     inShort: ['Značka patří do skupiny Kaizen Gaming (založena 2012).', 'V seznamu Ministerstva financí má povolení pro kurzové sázky na internetu.', 'Kurzy Betana zatím nesledujeme. S Betanem nespolupracujeme.'],
     summary: 'Betano Česká republika je součástí skupiny Kaizen Gaming. Podle vlastního webu nabízí kurzové sázky, live sázky, casino i živé dealery.',
@@ -419,7 +419,7 @@ export const REVIEWS: Review[] = [
   {
     id: 'fbet', checked: '2026-10-24',
     operator: 'forBET online CZ s.r.o.', ico: '09063315', seat: 'Holušická 2253/1, 148 00 Praha 4',
-    licence: 'Seznam MF ke dni 1. 10. 2026: internetová kurzová sázka i internetová technická hra na fbet.cz',
+    licence: 'Seznam MF ke dni 1. 12. 2026: internetová kurzová sázka i internetová technická hra na fbet.cz',
     web: 'fbet.cz',
     inShort: ['fBET se do 26. 11. 2024 jmenovala forBET.', 'Má povolení MF pro kurzové sázky na internetu i pro casino.', 'Kurzy fBETu zatím nesledujeme. S fBETem nespolupracujeme.'],
     summary: 'Česká online kancelář fBET (do 26. 11. 2024 forBET). Na fbet.cz nabízí kurzové sázky včetně live a casino fBET Vegas.',
@@ -447,7 +447,7 @@ export const REVIEWS: Review[] = [
         { text: "Druhy sázek v herním plánu: výsledek, počty branek, dílčí výsledky, vítěz soutěže, kombinace, živé kursové sázky (LIVE), rozpisové sázky; min. sázka 10 Kč na tiket (rozpisová 1 Kč na dílčí).", url: "https://www.fbet.cz/static/downloads/terms/Herni_plan_-_Kurzova_sazka_-_MF-31403-2021-73-46.pdf" },
         { text: "Live: lze kombinovat předzápasové a live na jednom tiketu; live tiket nelze stornovat ani měnit; min. live sázka 10 Kč.", url: "https://www.fbet.cz/doc/faq" },
         { text: "Cash Out je v herním plánu (čl. 20): nabízen za stejných podmínek všem sázejícím; nelze, pokud je sázka už proherní nebo lze stornovat.", url: "https://www.fbet.cz/static/downloads/terms/Herni_plan_-_Kurzova_sazka_-_MF-31403-2021-73-46.pdf" },
-        { text: "Pobočky: seznam MF uvádí u forBET online CZ s.r.o. jen internet (kurz. sázka od 9. 6. 2022, technická hra od 5. 7. 2023), žádné kamenné; sázky jen přes internet.", url: "https://mf.gov.cz/assets/attachments/2026-10-01_Prehled-provozovatelu-ZHH.xlsx" },
+        { text: "Pobočky: seznam MF uvádí u forBET online CZ s.r.o. jen internet (kurz. sázka od 9. 6. 2022, technická hra od 5. 7. 2023), žádné kamenné; sázky jen přes internet.", url: "https://mf.gov.cz/assets/attachments/2026-12-01_Prehled-provozovatelu-ZHH.xlsx" },
       ],
       platby: [
         { text: "Výplata z konta je bezúplatná na žádost, bezodkladně, z omluvitelného důvodu nejpozději do 60 dnů od žádosti; výhra se vyplácí nejpozději do 30 dnů od vyhodnocení.", url: "https://www.fbet.cz/static/downloads/terms/Herni_plan_-_Kurzova_sazka_-_MF-31403-2021-73-46.pdf" },
@@ -557,7 +557,7 @@ export const REVIEWS: Review[] = [
   {
     id: 'betx', checked: '2026-10-24',
     operator: 'EVONA ELECTRONIC, spol. s r.o.', ico: '681920591', seat: 'Stará Vajnorská cesta 17, Bratislava, Slovenská republika',
-    licence: 'V seznamu Ministerstva financí ČR (1. 10. 2026) má kursové sázky na pobočkách i na internetu (bet-x.cz), dále loterie, technické a živé hry na internetu',
+    licence: 'V seznamu Ministerstva financí ČR (1. 12. 2026) má kursové sázky na pobočkách i na internetu (bet-x.cz), dále loterie, technické a živé hry na internetu',
     web: 'bet-x.cz',
     inShort: ['Značka BETX (bet-x.cz) patří provozovateli EVONA ELECTRONIC, spol. s r.o. se sídlem v Bratislavě.', 'V seznamu Ministerstva financí je u kurzových sázek uvedena, na pobočkách i na internetu.', 'S BETX nespolupracujeme a jeho kurzy nesledujeme. Stránka je jen přehled údajů ze seznamu.'],
     summary: 'BETX je značka provozovatele EVONA ELECTRONIC, spol. s r.o. Podle seznamu Ministerstva financí ČR smí v Česku provozovat kurzové sázky na pobočkách i na internetu na adrese bet-x.cz.',
@@ -571,15 +571,15 @@ export const REVIEWS: Review[] = [
     pros: [], limits: [],
     onSite: 'Kurzy BETX zatím nesledujeme. Ve srovnání ani v radaru proto nejsou.',
     unverified: ['Aplikace, registrace a způsob ověření totožnosti', 'Vklady a výběry, podpora a odpovědné hraní u BETX (oficiální web jsme nečetli)', 'Aktuální nabídka a podmínky akcí (nepíšeme je zpaměti)'],
-    sources: [MF, { label: 'Seznam provozovatelů hazardních her (MF, 1. 10. 2026, tabulka XLSX)', url: 'https://mf.gov.cz/assets/attachments/2026-10-01_Prehled-provozovatelu-ZHH.xlsx' }],
+    sources: [MF, { label: 'Seznam provozovatelů hazardních her (MF, 1. 12. 2026, tabulka XLSX)', url: 'https://mf.gov.cz/assets/attachments/2026-12-01_Prehled-provozovatelu-ZHH.xlsx' }],
   },
   {
     id: 'betor', checked: '2026-10-24',
     operator: 'TRELANGEN a.s.', ico: '05528224', seat: 'Riegrova 373/6, Olomouc',
-    licence: 'V seznamu Ministerstva financí ČR (1. 10. 2026) má jen internetovou technickou hru (betor.cz), právní moc 20. 2. 2026. Kursová sázka tam u provozovatele uvedena není',
+    licence: 'V seznamu Ministerstva financí ČR (1. 12. 2026) má jen internetovou technickou hru (betor.cz), právní moc 20. 2. 2026. Kursová sázka tam u provozovatele uvedena není',
     web: 'betor.cz',
     inShort: ['Značku Betor (betor.cz) provozuje TRELANGEN a.s. z Olomouce.', 'V seznamu Ministerstva financí je uvedena jen s internetovou technickou hrou (casino). Kurzové sázky tam uvedené nejsou.', 'S Betorem nespolupracujeme. Stránka je jen přehled údajů ze seznamu.'],
-    summary: 'Betor je značka společnosti TRELANGEN a.s. Podle seznamu Ministerstva financí ČR k 1. 10. 2026 má povolenou internetovou technickou hru na adrese betor.cz. Kurzové sázky u ní seznam neuvádí.',
+    summary: 'Betor je značka společnosti TRELANGEN a.s. Podle seznamu Ministerstva financí ČR k 1. 12. 2026 má povolenou internetovou technickou hru na adrese betor.cz. Kurzové sázky u ní seznam neuvádí.',
     facts: [
       { label: 'Kursové sázky', value: 'V seznamu MF u tohoto provozovatele neuvedeno' },
       { label: 'Internetová technická hra', value: 'V seznamu MF uvedeno, právní moc 20. 2. 2026, účinnost 25. 2. 2026 (betor.cz)' },
@@ -589,15 +589,15 @@ export const REVIEWS: Review[] = [
     pros: [], limits: [],
     onSite: 'Betor nenabízí kurzy, které bychom mohli porovnávat. Ve srovnání ani v radaru proto není.',
     unverified: ['Co přesně Betor na webu nabízí mimo technické hry', 'Registrace, vklady, výběry a podpora (oficiální web jsme nečetli)'],
-    sources: [MF, { label: 'Seznam provozovatelů hazardních her (MF, 1. 10. 2026, tabulka XLSX)', url: 'https://mf.gov.cz/assets/attachments/2026-10-01_Prehled-provozovatelu-ZHH.xlsx' }],
+    sources: [MF, { label: 'Seznam provozovatelů hazardních her (MF, 1. 12. 2026, tabulka XLSX)', url: 'https://mf.gov.cz/assets/attachments/2026-12-01_Prehled-provozovatelu-ZHH.xlsx' }],
   },
   {
     id: 'bet365', checked: '2026-10-24',
     operator: '–', ico: '–', seat: '–',
-    licence: 'V seznamu provozovatelů hazardních her Ministerstva financí ČR (1. 10. 2026) žádný provozovatel s touto značkou nefiguruje',
+    licence: 'V seznamu provozovatelů hazardních her Ministerstva financí ČR (1. 12. 2026) žádný provozovatel s touto značkou nefiguruje',
     web: 'bet365.com',
-    inShort: ['bet365 je zahraniční značka.', 'V seznamu Ministerstva financí k 1. 10. 2026 u ní není uvedený žádný český provozovatel s povolením pro kurzové sázky.', 'Odkaz na její web záměrně neuvádíme. S bet365 nespolupracujeme a její kurzy nesledujeme.'],
-    summary: 'bet365 je zahraniční sázková značka. Seznam provozovatelů hazardních her Ministerstva financí ČR ke dni 1. 10. 2026 neobsahuje žádného provozovatele pod touto značkou.',
+    inShort: ['bet365 je zahraniční značka.', 'V seznamu Ministerstva financí k 1. 12. 2026 u ní není uvedený žádný český provozovatel s povolením pro kurzové sázky.', 'Odkaz na její web záměrně neuvádíme. S bet365 nespolupracujeme a její kurzy nesledujeme.'],
+    summary: 'bet365 je zahraniční sázková značka. Seznam provozovatelů hazardních her Ministerstva financí ČR ke dni 1. 12. 2026 neobsahuje žádného provozovatele pod touto značkou.',
     facts: [
       { label: 'Kursové sázky podle seznamu MF', value: 'Provozovatel s touto značkou v seznamu není' },
       { label: 'Jak to ověřit', value: 'V tabulce seznamu MF vyhledat adresu webu, u legálního provozovatele je uvedena u jednotlivých druhů her' },
@@ -605,8 +605,8 @@ export const REVIEWS: Review[] = [
     features: ['Stránka jen oznamuje, co je a co není v seznamu Ministerstva financí'],
     pros: [], limits: [],
     onSite: 'bet365 nesledujeme a na její web neodkazujeme. Přehled kanceláří, které povolení v seznamu mají, je na stránce Legální sázkové kanceláře.',
-    unverified: ['Zda bet365 získá povolení po datu seznamu (1. 10. 2026): aktuální stav vždy ověř v seznamu MF', 'Co bet365 nabízí českým návštěvníkům (web jsme nečetli)'],
-    sources: [MF, { label: 'Seznam provozovatelů hazardních her (MF, 1. 10. 2026, tabulka XLSX)', url: 'https://mf.gov.cz/assets/attachments/2026-10-01_Prehled-provozovatelu-ZHH.xlsx' }],
+    unverified: ['Zda bet365 získá povolení po datu seznamu (1. 12. 2026): aktuální stav vždy ověř v seznamu MF', 'Co bet365 nabízí českým návštěvníkům (web jsme nečetli)'],
+    sources: [MF, { label: 'Seznam provozovatelů hazardních her (MF, 1. 12. 2026, tabulka XLSX)', url: 'https://mf.gov.cz/assets/attachments/2026-12-01_Prehled-provozovatelu-ZHH.xlsx' }],
   },
 ];
 
