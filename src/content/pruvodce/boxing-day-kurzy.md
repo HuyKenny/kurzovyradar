@@ -7,8 +7,8 @@ published: 2026-11-22
 updated: 2026-11-22
 checked: 2026-11-22
 faq:
-  - q: "Kolik zápasů Premier League se hraje na Boxing Day 2026?"
-    a: "Sedm. Premier League je potvrdila 19. října 2026. Boxing Day letos padá na sobotu, první výkop je ve 13:30 našeho času a poslední ve 21:00. Zbylé tři zápasy kola se hrají v neděli 27. prosince."
+  - q: "Kolik zápasů Premier League se hrálo na Boxing Day 2026?"
+    a: "Sedm. Premier League je potvrdila 19. října 2026. Boxing Day padl na sobotu, první výkop byl ve 13:30 našeho času a poslední ve 21:00. Zbylé tři zápasy kola se hrály v neděli 27. prosince. V roce 2027 vychází 26. prosinec na neděli, rozpis zatím není."
   - q: "Proč se kurzy o svátcích hýbou víc než jindy?"
     a: "Kluby hrají v rozmezí jednoho týdne dvakrát až třikrát a trenéři víc střídají sestavy. Kurzy jsou vypsané dlouho dopředu, ale kdo opravdu nastoupí, se ukáže až krátce před výkopem. Na tuhle informaci pak kurzy reagují."
   - q: "Je kombinace ze sedmi zápasů výhodnější než sedm samostatných sázek?"
@@ -25,7 +25,7 @@ faq:
 
 Je 26. prosince, rodina dospává po večeři a na mobilu ti svítí sedm zápasů Premier League v jednom dni. Kancelář nabízí vánoční tiket, kurz přes dvacet, vsadit stačí stovku. Vypadá to jako dárek. Matematicky to je spíš dárek pro kancelář.
 
-Boxing Day je v Anglii tradice a letos, kdy 26. prosinec padá na sobotu, ho Premier League vrátila naplno. Tenhle průvodce ukazuje, proč jsou kurzy o svátcích zrádnější než o běžném víkendu. Čísla rozpisu jsou z Premier League (oznámeno 19. 10. 2026), kurzy z našeho měření 21. 11. 2026.
+Boxing Day je v Anglii tradice a v roce 2026, kdy 26. prosinec padl na sobotu, ho Premier League vrátila naplno. Tenhle průvodce ukazuje, proč jsou kurzy o svátcích zrádnější než o běžném víkendu. Čísla rozpisu jsou z Premier League (oznámeno 19. 10. 2026), kurzy z našeho měření 21. 11. 2026.
 
 ## Tři zápasy za osm dní
 
